@@ -243,18 +243,21 @@ a { color: inherit; text-decoration: none; }
 .pop-who svg { display: block; width: auto; height: 18px; }
 
 .pop-go { display: grid; gap: 8px; }
-.go { position: relative; isolation: isolate; display: flex; align-items: center; gap: 16px; height: 92px; padding: 0 17px 0 26px; background: var(--ink); color: var(--light); overflow: hidden; }
+/* --h is the tile height. The arrow square fills it with a 2px gap, like on Book a call. */
+.go { --h: 92px; position: relative; isolation: isolate; display: flex; align-items: center; gap: 16px; height: var(--h); padding: 0 2px 0 26px; background: var(--ink); color: var(--light); overflow: hidden; }
+.go .out { width: calc(var(--h) - 4px); height: calc(var(--h) - 4px); }
+.go .out svg + svg { transform: translate(-60px, 60px); }
 .go-on { flex: none; width: 26px; height: 26px; }
 .go-t { flex: 1; min-width: 0; display: grid; gap: 5px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; }
 .go-t b { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
 .go-t span { opacity: 0.66; transition: opacity 0.3s ease; }
 /* Hover: the same move as Book a call. Orange slides out from behind the white square. */
-.go::before { content: ""; position: absolute; z-index: -1; inset: 19px 19px 19px calc(100% - 73px); background: var(--accent); transition: inset 0.55s var(--ease-out); }
-.go:focus-visible::before { inset: 0; }
+.go::before { content: ""; position: absolute; z-index: -1; inset: 4px 4px 4px calc(100% - var(--h) + 4px); background: var(--accent); transition: inset 0.55s var(--ease-out); }
+.go:focus-visible::before { inset: 0 !important; }
 .go:focus-visible .go-t span { opacity: 1; }
-.go:focus-visible .out svg { transform: translate(40px, -40px); }
+.go:focus-visible .out svg { transform: translate(60px, -60px); }
 .go:focus-visible .out svg + svg { transform: none; }
-@media (hover: hover) { .go:not(.soon):hover::before { inset: 0; } .go:not(.soon):hover .go-t span { opacity: 1; } .go:hover .out svg { transform: translate(40px, -40px); } .go:hover .out svg + svg { transform: none; } }
+@media (hover: hover) { .go:not(.soon):hover::before { inset: 0 !important; } .go:not(.soon):hover .go-t span { opacity: 1; } .go:hover .out svg { transform: translate(60px, -60px); } .go:hover .out svg + svg { transform: none; } }
 .go.soon { background: #fff; color: var(--ink); }
 .go.soon::before { display: none; }
 .go.soon .out { background: var(--bg); }
@@ -458,8 +461,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .pop h2 { font-size: min(38px, 62cqw / (0.63 * var(--len, 8))); }
   .pop-who p { font-size: 15px; }
   .pop-who svg { height: 16px; }
-  .go { height: 78px; padding: 0 11px 0 20px; }
-  .go::before { inset: 12px 13px 12px calc(100% - 66px); }
+  .go { --h: 78px; padding: 0 2px 0 20px; }
   .soon-name { font-size: calc(74px * var(--u, 1)); }
   .pop-close { bottom: var(--bar-bottom); width: 164px; height: 52px; }
   .pop.open .pop-close { width: 52px; }
@@ -494,7 +496,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .pop-hero { grid-row: 1 / 3; height: auto; }
   .pop-icon { --icon: 120px; }
   .pop-who { padding: 0 20px; }
-  .go { height: 74px; }
+  .go { --h: 74px; }
 }
 /* Contact on a phone held sideways: the logo in one row again */
 @media (max-height: 500px) and (min-width: 560px) {
@@ -502,7 +504,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .word-lab { width: calc(var(--w) * 0.266); }
   .word { --w: min(100vw - 2 * var(--edge) - 40px, 1000px); flex-direction: row; align-items: flex-end; gap: 0; }
 }
-@media (max-width: 350px) { .go { gap: 11px; padding-left: 16px; } .go .out { width: 48px; height: 48px; } .go::before { inset: 16px 13px 16px calc(100% - 57px); } .go-t { font-size: 13px; } .notes { left: 26px; right: 26px; font-size: 10px; white-space: nowrap; } }
+@media (max-width: 350px) { .go { gap: 11px; padding-left: 16px; } .go .out { width: 58px; } .go::before { left: calc(100% - 58px); } .go-t { font-size: 13px; } .notes { left: 26px; right: 26px; font-size: 10px; white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
