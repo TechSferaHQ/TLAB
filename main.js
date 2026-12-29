@@ -2,18 +2,23 @@
   const { body, logo, reduced, phone, clamp, mod, goo, wm, wordmarkTick, cursorTick } = window.TLAB; // shared.js
   const stage = document.querySelector(".stage");
   const stack = document.querySelector(".stack");
-  const countEl = document.querySelector(".filter .count");
   const touch = matchMedia("(hover: none)");
 
   // ---------- Products (edit this list to add more) ----------
+  // links: where the app runs, in the order the pop-up shows them (ios, mac, windows, web). Paste the store or download link
+  // between the quotes and the button becomes a download; an empty one says "Launching soon".
+  // "#" means: released, but the link is still missing. TODO before going live: put the real Mac download link of Stashbar there. Remove a platform the app is not on.
+  // icon: a drawing on a see-through background, shown on iconColor. Without one the pop-up shows the first letter.
   const products = [
-    { name: "Stashbar", color: "#E4F222", logo: "stashbar.svg", logoSmall: "stashbar-small.svg" },
-    { name: "Droplet", color: "#141414" },
-    { name: "Unscroll", color: "#838383" },
-    { name: "Swatchly", color: "#D9D9D9" },
+    { name: "Stashbar", color: "#E4F222", logo: "stashbar.svg", logoSmall: "stashbar-small.svg", icon: "stashbar-icon.svg", iconColor: "#141414", links: { mac: "#", ios: "" } },
+    // soon: an empty white glass card without a pop-up; the name only shows in the List view. When it is released, remove soon and add color, icon and links.
+    { name: "Product 1", soon: true },
+    { name: "Product 2", soon: true },
+    { name: "Product 3", soon: true },
   ];
-  const listOrder = [1, 0, 2, 3]; // order of the names in the List view (Figma: Droplet, Stashbar, Unscroll, Swatchly)
-  // The button starts with the count from Figma frame 15 (07); picking a menu row shows that row's count.
+  const tone = (p) => (parseInt(p.color.slice(1, 3), 16) < 150 ? "#fafafa" : "#141414"); // text colour that reads on the card
+  const listOrder = [1, 0, 2, 3]; // order of the names in the List view
+  const listReady = products.filter((p) => !p.soon).length >= 3; // List opens by itself once 3 products are released; until then it says "Coming soon"
 
   // ---------- Helpers ----------
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -54,10 +59,10 @@
   // Slot tops: the reference spacing, compressed so the deepest card stays at y 142 (clear of the logo)
   // while the full-size front card sits where Figma puts it (512–812 on a 1024-tall screen).
   // On phones fit() spreads the slots further apart so the stack fills the tall screen, as on the reference.
-  const SPREAD = [1, 300 / 450, 180 / 450, 90 / 450, 30 / 450, 0];
+  const SPREAD = [1, 0.62, 0.28, 0];
   const Q = SPREAD.map((v) => v * 370); // top of each slot
-  const SC = [440, 396, 352, 308, 264, 220].map((v) => v / 440); // scale of each slot
-  const SLOTS = Q.length; // 6 visible
+  const SC = [1, 0.88, 0.76, 0.64]; // scale of each slot
+  const SLOTS = Q.length; // 4 visible, one for each product
   const LAST = SLOTS - 1;
 
   const slotPose = (e) => {
@@ -68,21 +73,23 @@
   const hiddenPose = (e) => ({ y: Q[Math.max(0, e - 3)], s: 0.85 * SC[e] });
   const enterPose = (e, t) => { const h = hiddenPose(e); return { y: lerp(h.y, Q[e], t), s: lerp(h.s, SC[e], t), o: 1 }; };
 
-  // ---------- Build the deck (repeat products so the loop has > 6 cards) ----------
+  // ---------- Build the deck (repeat products so the loop has more cards than the screen shows) ----------
   const copies = Math.max(1, Math.ceil((SLOTS + 1) / products.length));
   const N = products.length * copies;
   const cards = [];
   for (let j = 0; j < N; j++) {
     const p = products[j % products.length];
     const el = document.createElement("div");
-    el.className = "card";
+    el.className = p.soon ? "card quiet" : "card"; // quiet: the mouse follower shows no name
     el.setAttribute("role", "group");
     el.setAttribute("aria-label", p.name);
     if (j >= products.length) el.setAttribute("aria-hidden", "true");
-    el.innerHTML = `<div class="lift" style="background:${p.color}">${p.logo ? `<img class="logo-img" src="${p.logo}" alt="${p.name}" draggable="false">` : ""}</div>`;
+    el.innerHTML = `<div class="lift${p.soon ? " glass" : ""}"${p.soon ? "" : ` style="background:${p.color}"`}>${p.logo ? `<img class="logo-img" src="${p.logo}" alt="${p.name}" draggable="false">` : ""}</div>`;
     el.addEventListener("click", () => {
-      if (!dealt || el._v == null || el._v < 0.5) return;
+      if (!dealt || el._v == null || el._v < 0) return;
       userInput();
+      if (el._v < 0.5 && p.soon) { want += 1; return; } // nothing to open yet: on to the next card
+      if (el._v < 0.5) { pop.open(j % products.length, el.firstChild); return; } // the front card opens; a card behind comes forward
       want += Math.round(el._v);
     });
     stack.appendChild(el);
@@ -185,24 +192,32 @@
     const names = [];
     for (let i = 0; i < n * COPIES; i++) {
       const el = document.createElement("div"), p = listOrder[i % n];
-      el.className = "name";
+      el.className = products[p].soon ? "name soon-name quiet" : "name";
       el._p = p;
       el.innerHTML = `<span>${products[p].name}</span>`;
-      if (i < n) { el.tabIndex = 0; el.setAttribute("role", "button"); } else el.setAttribute("aria-hidden", "true");
+      if (i < n) { el.tabIndex = 0; if (!products[p].soon) el.setAttribute("role", "button"); } else el.setAttribute("aria-hidden", "true");
       el.addEventListener("focus", () => { if (el.matches(":focus-visible")) { glide(y + mod(i * pitch - y, n * pitch)); hover(el); } });
       el.addEventListener("blur", () => { if (!centred) hover(null); });
+      el.addEventListener("click", () => pick(el));
       track.appendChild(el);
       names.push(el);
     }
     const previews = products.map((p) => {
       const el = document.createElement("div");
-      el.className = "preview-card";
-      el.style.background = p.color;
-      if (p.logo) el.innerHTML = `<img src="${p.logoSmall || p.logo}" alt="">`;
+      el.className = p.soon ? "preview-card glass" : "preview-card";
+      if (!p.soon) el.style.background = p.color;
+      el.innerHTML = p.logo ? `<img src="${p.logoSmall || p.logo}" alt="">` : "";
       preview.appendChild(el);
       return el;
     });
 
+    // A name opens its pop-up. On small screens a name that is not in the middle first moves there.
+    function pick(el) {
+      if (products[el._p].soon && (!centred || el === hovered)) return;
+      if (!centred || el === hovered) { const c = previews[el._p]; pop.open(el._p, c.classList.contains("on") && c.offsetParent !== null && c.offsetWidth ? c : null); return; }
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      glide(y + r.top + r.height / 2 - b.top - boxH / 2);
+    }
     // The last name you pointed at stays dark; its card only shows while you are on it.
     function hover(el) {
       if (el === hovered) return;
@@ -213,7 +228,7 @@
     }
     function paint() {
       names.forEach((e) => e.classList.toggle("on", centred ? e === hovered : e._p === active));
-      previews.forEach((e, i) => e.classList.toggle("on", !!hovered && i === hovered._p));
+      previews.forEach((e, i) => e.classList.toggle("on", !!hovered && i === hovered._p && !products[i].soon));
     }
     function glide(target, secs = GLIDE) { from = y; to = target; dur = secs; t = reduced ? dur : 0; if (reduced) y = to; dirty = true; }
 
@@ -282,7 +297,7 @@
       const f = finger; finger = null;
       if (f.moved < 8) {
         const el = e.target.closest(".name");
-        if (el && centred) { const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); glide(y + r.top + r.height / 2 - b.top - boxH / 2); }
+        if (el) { e.preventDefault(); pick(el); } // no second click after the tap
       } else if (e.timeStamp - f.time < 80) glide(y + clamp(f.vel, -4, 4) * 250, 1); // starts at the finger's speed
     });
     box.addEventListener("touchcancel", () => { finger = null; });
@@ -335,7 +350,7 @@
   let acc = 0, lastWheel = 0, fired = 0, wheelDir = 0;
   addEventListener("wheel", (e) => {
     e.preventDefault();
-    if (!dealt) return;
+    if (!dealt || pop.on) return;
     userInput();
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     const s = -e.deltaY * unit;
@@ -354,16 +369,9 @@
   }, { passive: false });
 
   addEventListener("keydown", (e) => {
-    if (!dealt) return;
-    // Inside the apps menu, arrows move between rows and space/enter press buttons as usual.
-    if (e.target instanceof Element && e.target.closest(".menu, .filter")) {
-      const rs = [...document.querySelectorAll(".menu .row")], i = rs.indexOf(document.activeElement);
-      if (i >= 0 && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-        e.preventDefault();
-        rs[(i + (e.key === "ArrowDown" ? 1 : rs.length - 1)) % rs.length].focus();
-      }
-      return;
-    }
+    if (!dealt || pop.on) return;
+    if (e.key === "Enter" && e.target === stack) { e.preventDefault(); userInput(); const c = cards[mod(want, N)]; if (products[mod(want, N) % products.length].soon) return; pop.open(mod(want, N) % products.length, c._v >= 0 && c._v < 0.5 ? c.firstChild : null); return; }
+    if (e.key === "Enter" && list.on && e.target.closest(".name")) { e.preventDefault(); const p = e.target.closest(".name")._p; if (!products[p].soon) pop.open(p, null); return; }
     if (e.key === " " && e.target instanceof Element && e.target.closest("button")) return;
     if (list.on) {
       const d = e.key === "ArrowDown" || e.key === " " ? 1 : e.key === "ArrowUp" ? -1 : 0;
@@ -389,7 +397,7 @@
   function fit() {
     let u, top, depth = 370; // depth: how far the back card sits above the front one
     if (phone.matches) {
-      const room = document.querySelector(".filter").offsetTop - 20 - 100; // from under the logo to above the bottom bar
+      const room = document.querySelector(".toggle").offsetTop - 20 - 100; // from under the logo to above the bottom bar
       u = Math.min((innerWidth - 32) / 559, room / (370 + CARD_H), 1);
       depth = Math.min(620, room / u - CARD_H);
       top = 100 + (room - (depth + CARD_H) * u) / 2;
@@ -406,32 +414,100 @@
   addEventListener("resize", fit);
   fit();
 
-  // ---------- Apps menu: pops up out of the button, closes the same way ----------
-  const pill = document.querySelector(".filter");
-  const pillLabel = pill.querySelector(".lbl .t");
-  const menu = document.getElementById("apps-menu");
-  const rows = [...menu.querySelectorAll(".row")];
-  function setMenu(open) {
-    if (menu.classList.contains("open") === open) return;
-    menu.classList.toggle("open", open);
-    menu.setAttribute("aria-hidden", String(!open));
-    pill.setAttribute("aria-expanded", String(open));
-    if (open) (menu.querySelector(".row.on") || rows[0]).focus({ preventScroll: true });
-  }
-  pill.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-  menu.querySelector(".menu-close").addEventListener("click", () => { setMenu(false); pill.focus({ preventScroll: true }); });
-  rows.forEach((r) => r.addEventListener("click", () => {
-    rows.forEach((o) => { o.classList.toggle("on", o === r); o.setAttribute("aria-checked", String(o === r)); });
-    pillLabel.textContent = r.dataset.label.toUpperCase();
-    countEl.textContent = r.querySelector(".n").textContent;
-    setTimeout(() => { setMenu(false); pill.focus({ preventScroll: true }); }, 160); // let the pick register, then close
-  }));
-  addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); pill.focus({ preventScroll: true }); }
-  });
-  addEventListener("pointerdown", (e) => {
-    if (menu.classList.contains("open") && !menu.contains(e.target) && !pill.contains(e.target)) setMenu(false);
-  });
+  // ---------- Product pop-up: the card grows into it; the Card/List toggle shrinks into its close button ----------
+  const pop = (() => {
+    const box = document.querySelector(".pop"), panel = box.querySelector(".pop-panel"), skin = box.querySelector(".pop-skin"), icon = box.querySelector(".pop-icon");
+    const sw = box.querySelector(".pop-on"), get = box.querySelector(".pop-get"), close = box.querySelector(".pop-close");
+    const rest = [".header", ".stage", ".names", ".toggle"].map((s) => document.querySelector(s));
+    const PLACE = { // name on the switch, button with a link, button without one
+      ios: ["iPhone", "Download from App Store", "Launching soon on iPhone"],
+      mac: ["Mac", "Download from App Store", "Launching soon on Mac"],
+      windows: ["Windows", "Download for Windows", "Launching soon on Windows"],
+      web: ["Web", "Open in browser", "Launching soon on web"],
+    };
+    const ua = navigator.userAgent, device = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "web";
+    const GROW = { duration: 620, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" };
+    let now = null, card = null, from = null, busy = false, at = "";
+
+    // Where the clicked card is, seen from the panel. Without a card the pop-up grows out of its own middle.
+    function start() {
+      const b = panel.getBoundingClientRect(), r = card ? card.getBoundingClientRect() : { left: b.left + b.width * 0.06, top: b.top + b.height * 0.06, width: b.width * 0.88, height: b.height * 0.88 };
+      return { left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: `${(card ? 24 * r.width / 559 : 36).toFixed(1)}px`, background: card ? now.color : "#fff", opacity: card ? 1 : 0 };
+    }
+    const full = () => ({ left: "0px", top: "0px", width: `${panel.offsetWidth}px`, height: `${panel.offsetHeight}px`, borderRadius: getComputedStyle(skin).borderRadius, background: "#fff", opacity: 1 });
+
+    function choose(k, quiet) {
+      const keys = Object.keys(now.links), dir = Math.sign(keys.indexOf(k) - keys.indexOf(at)) || 1, href = now.links[k];
+      at = k;
+      sw.style.setProperty("--at", keys.indexOf(k));
+      [...sw.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.on === k)));
+      const el = document.createElement(href ? "a" : "p");
+      el.className = href ? "call" : "call soon";
+      if (href) { el.href = href; el.target = "_blank"; el.rel = "noopener"; }
+      if (href === "#") el.addEventListener("click", (e) => e.preventDefault());
+      el.innerHTML = `<span class="t">${PLACE[k][href ? 1 : 2]}</span><span class="out" aria-hidden="true">${href ? '<svg width="14" height="14"><use href="#i-out"/></svg><svg width="14" height="14"><use href="#i-out"/></svg>' : "<i></i>"}</span>`;
+      get.replaceChildren(el);
+      if (quiet || reduced) return;
+      const ez = "cubic-bezier(.22,1,.36,1)";
+      el.firstChild.animate([{ transform: `translateX(${dir * 26}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: ez });
+      icon.firstChild.animate([{ transform: `translateX(${dir * 14}%) scale(.86)` }, { transform: "none" }], { duration: 650, easing: ez });
+    }
+
+    function open(i, el) {
+      if (now) return;
+      const p = now = products[i], keys = Object.keys(p.links);
+      card = el; from = document.activeElement;
+      icon.style.background = p.iconColor || p.color;
+      icon.innerHTML = p.icon ? `<img src="${p.icon}" alt="">` : `<b style="color:${tone(p)}">${p.name[0]}</b>`;
+      box.querySelector("h2").textContent = p.name;
+      sw.hidden = keys.length < 2;
+      sw.style.setProperty("--n", keys.length);
+      sw.replaceChildren(...keys.map((k) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.on = k;
+        b.innerHTML = `<svg aria-hidden="true"><use href="#i-${k}"/></svg><span>${PLACE[k][0]}</span>`;
+        b.addEventListener("click", () => { if (at !== k) choose(k); });
+        return b;
+      }));
+      choose(keys.includes(device) ? device : keys[0], true);
+      const s = start();
+      box.classList.add("open"); box.setAttribute("aria-hidden", "false"); body.classList.add("pop-open");
+      if (card) card.style.visibility = "hidden";
+      rest.forEach((e) => { e.inert = true; });
+      skin.innerHTML = card ? card.innerHTML : "";
+      if (!reduced && card) skin.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "both" });
+      if (!reduced) skin.animate([s, full()], GROW).finished.then((a) => a.cancel(), () => {});
+      close.focus({ preventScroll: true });
+    }
+
+    async function shut() {
+      if (!now || busy) return;
+      busy = true;
+      box.classList.remove("open"); body.classList.remove("pop-open");
+      if (!reduced) {
+        skin.getAnimations().forEach((a) => a.cancel());
+        if (card) skin.firstChild.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 480, fill: "both" });
+        await skin.animate([full(), start()], { ...GROW, duration: 480 }).finished.catch(() => {});
+      }
+      if (card) card.style.visibility = "";
+      box.setAttribute("aria-hidden", "true");
+      skin.getAnimations().forEach((a) => a.cancel());
+      rest.forEach((e) => { e.inert = false; });
+      now = card = null; busy = false;
+      if (from && from !== body) from.focus({ preventScroll: true });
+    }
+
+    close.addEventListener("click", shut);
+    box.addEventListener("click", (e) => { if (e.target === box) shut(); });
+    addEventListener("keydown", (e) => {
+      if (!now) return;
+      if (e.key === "Escape") { shut(); return; }
+      if (e.key !== "Tab") return;
+      const f = [...box.querySelectorAll("a, button")].filter((b) => b.offsetParent), i = f.indexOf(document.activeElement); // Tab stays inside the pop-up
+      e.preventDefault(); f[mod(i + (e.shiftKey ? -1 : 1), f.length)].focus();
+    });
+    return { get on() { return !!now; }, open };
+  })();
 
   // ---------- Intro: wordmark melts in → TLAB → moves to the top → cards deal in ----------
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -462,8 +538,22 @@
 
   // ---------- CARD / LIST ----------
   const opts = [...document.querySelectorAll(".toggle .opt")];
+  const listOpt = opts.find((o) => o.dataset.view === "list");
+  let soonTimer;
+  if (!listReady) {
+    listOpt.classList.add("later");
+    listOpt.setAttribute("aria-disabled", "true");
+    listOpt.setAttribute("aria-label", "List, coming soon");
+    listOpt.insertAdjacentHTML("beforeend", '<span class="later-word" aria-hidden="true">Coming Soon</span>');
+  }
   opts.forEach((o) => o.addEventListener("click", () => {
     const v = o.dataset.view === "list";
+    if (v && !listReady) { // the mouse label says "Coming soon" for a moment
+      listOpt.classList.add("say");
+      clearTimeout(soonTimer);
+      soonTimer = setTimeout(() => listOpt.classList.remove("say"), 1800);
+      return;
+    }
     if (v === list.on) return;
     opts.forEach((b) => b.setAttribute("aria-pressed", String(b === o)));
     userInput();

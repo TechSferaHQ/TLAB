@@ -64,11 +64,13 @@ window.TLAB = (() => {
     function look(now) {
       const hit = document.elementFromPoint(at.x, at.y);
       const target = hit && hit.closest("a, button, .card, .name"), item = target && target.closest(".card, .name");
-      const named = !!item && now >= quietUntil;
+      const named = !!item && !item.matches(".quiet") && now >= quietUntil;
+      const soon = !!target && target.matches(".later.say"); // List was clicked before it is open
+      if (soon) tip.textContent = "Coming Soon";
       if (named) tip.textContent = item.getAttribute("aria-label") || item.textContent;
       el.classList.toggle("over", !!target);
-      el.classList.toggle("light", !!target && target.matches(".filter, .menu-close"));
-      el.classList.toggle("tip", named);
+      el.classList.toggle("light", !!target && target.matches(".call, .pop-close"));
+      el.classList.toggle("tip", named || soon);
       el.classList.toggle("left", at.x > innerWidth - 260);
     }
 
