@@ -9,6 +9,9 @@
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --font: "Geist", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
+  /* The page grid: 12 columns, 40px margins, 16px between columns (phones: 4 columns, see the end of this file) */
+  --cols: 12; --edge: 40px; --gut: 16px;
+  --col: calc((100vw - 2 * var(--edge) - (var(--cols) - 1) * var(--gut)) / var(--cols));
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -32,6 +35,12 @@ a { color: inherit; text-decoration: none; }
 
 /* Figma text boxes are trimmed to the cap height and rounded to 11px */
 .t { display: inline-block; height: 11px; line-height: 1; text-box: trim-both cap alphabetic; }
+
+/* ---------- Invisible columns: the Playground measures its tiles from these ---------- */
+.grid {
+  position: fixed; inset: 0 var(--edge); z-index: 0; pointer-events: none;
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr); column-gap: var(--gut);
+}
 
 /* ---------- Header ---------- */
 .header {
@@ -86,7 +95,7 @@ a { color: inherit; text-decoration: none; }
   content: ""; position: absolute; left: 2px; top: 2px; width: 100px; height: 57px; border-radius: 100px;
   background: var(--light); transition: transform 0.42s var(--ease-out), background-color 0.42s;
 }
-.list-on .toggle::before { transform: translateX(100px); background: #fff; }
+.list-on .toggle::before, .sort-on .toggle::before { transform: translateX(100px); background: #fff; }
 .toggle .opt {
   position: relative; width: 100px; height: 57px; border-radius: 100px;
   display: flex; align-items: center; justify-content: center;
@@ -311,6 +320,57 @@ a { color: inherit; text-decoration: none; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+/* ---------- Playground ---------- */
+/* The tiles run to the edges of the screen and pass behind the header. The logo and the nav sit on solid panels, so both stay readable. */
+.play .nav { isolation: isolate; }
+.play .nav::before, .play .built::before {
+  content: ""; position: absolute; z-index: -1; background: var(--light); border-radius: 20px; pointer-events: none;
+}
+.play .nav::before { inset: -20px; }
+.play .built::before { left: -20px; top: -72px; width: 171px; height: 101px; } /* the logo and the line under it */
+.play .nav::before, .play .built::before { transition: opacity 0.3s ease; }
+.viewing .nav::before, .viewing .built::before { opacity: 0; } /* no tiles behind them while a piece is open */
+.play .toggle, .play .burger { box-shadow: 0 0 0 3px var(--light); } /* keeps the black buttons apart from black tiles */
+.play .nav a:not([aria-current]) { color: #6b6b6b; }
+.play .nav a:not([aria-current])::after { background: none; }
+.wall {
+  position: fixed; inset: 0; z-index: 1; overflow: hidden; outline: none; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.dragging .wall, .dragging .work { cursor: grabbing; }
+.work {
+  position: absolute; left: 0; top: 0; width: var(--tile); height: var(--tile); border-radius: 20px;
+  overflow: hidden; background: #e2e2e2; cursor: inherit; will-change: transform;
+}
+.work:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.work .pic { position: absolute; inset: calc(var(--tile) * -0.04); will-change: transform; } /* a little bigger than the tile: it drifts as the wall moves */
+.pic > *, .view-media > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; }
+.kind {
+  position: absolute; left: 40px; top: 0; height: 56px; display: flex; align-items: center; gap: 8px; pointer-events: none;
+  font-family: var(--mono); font-size: 15px; text-transform: uppercase; will-change: transform;
+}
+.kind::before { content: ""; width: 12px; height: 12px; background: var(--accent); -webkit-mask: url(spark.svg) center / 12px 12px no-repeat; mask: url(spark.svg) center / 12px 12px no-repeat; }
+.kind .n { font-weight: 500; color: var(--muted); margin-left: 8px; }
+
+.view { position: fixed; inset: 0; z-index: 8; }
+.view[hidden] { display: none; }
+.view-back { position: absolute; inset: 0; }
+.view-media { position: absolute; border-radius: 20px; overflow: hidden; background: #e2e2e2; transform-origin: 50% 50%; will-change: transform, clip-path; }
+.view-words { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity 0.12s, transform 0.3s var(--ease-out); }
+.view-words h2 { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.view-words p { margin-top: 6px; font-family: var(--mono); font-size: 13px; font-weight: 400; line-height: 1.2; color: #6b6b6b; text-transform: uppercase; }
+.view-words a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.view-close {
+  position: absolute; left: 50%; bottom: 30px; width: 61px; height: 61px; margin-left: -30.5px; border-radius: 50%;
+  background: var(--accent); display: grid; place-items: center; opacity: 0; transform: scale(0.6) rotate(-45deg);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+.view.open .view-words { opacity: 1; transform: none; transition: opacity 0.4s ease 0.3s, transform 0.5s var(--ease-out) 0.3s; }
+.view.open .view-close { opacity: 1; transform: none; transition: transform 0.65s var(--ease-out) 0.15s, opacity 0.35s ease 0.15s; }
+.view-close svg { transition: transform 0.25s var(--ease-smooth); }
+.view-close:hover svg { transform: rotate(90deg); }
+.view-close:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
 /* ---------- Small screens ---------- */
 .burger { display: none; }
 
@@ -319,14 +379,14 @@ a { color: inherit; text-decoration: none; }
 
 /* Phones, upright or sideways (the same query is in main.js) */
 @media (max-width: 760px), (max-height: 500px) {
-  :root { --gutter: 16px; --bar: 52px; --bar-bottom: max(16px, env(safe-area-inset-bottom)); }
+  :root { --cols: 4; --edge: 16px; --gut: 12px; --gutter: 16px; --bar: 52px; --bar-bottom: max(16px, env(safe-area-inset-bottom)); }
   .header { top: 20px; left: var(--gutter); right: var(--gutter); height: 61px; }
 
   /* CARD / LIST and ALL APPS share one bar at the bottom */
   .toggle { position: fixed; left: var(--gutter); right: auto; top: auto; bottom: var(--bar-bottom); }
   .toggle::before, .toggle .opt { width: 64px; height: 48px; }
   .toggle .opt { font-size: 14px; }
-  .list-on .toggle::before { transform: translateX(64px); }
+  .list-on .toggle::before, .sort-on .toggle::before { transform: translateX(64px); }
   .filter {
     left: auto; right: var(--gutter); bottom: var(--bar-bottom); margin: 0; padding: 0 18px;
     width: calc(100% - 2 * var(--gutter) - 132px - 8px); max-width: 260px; height: var(--bar);
@@ -366,6 +426,14 @@ a { color: inherit; text-decoration: none; }
   }
   .nav .t { height: auto; }
   .nav a::after { width: 24px; height: 24px; -webkit-mask-size: 24px 24px; mask-size: 24px 24px; }
+
+  .grid i:nth-child(n + 5) { display: none; }
+  .play .toggle { left: 50%; margin-left: -66px; }
+  .viewing .toggle { visibility: hidden; } /* the close button takes its place */
+  .play .nav::before { display: none; }
+  .play .built::before { left: -14px; top: -64px; width: 159px; height: 85px; border-radius: 16px; }
+  .kind { left: var(--gutter); height: 40px; font-size: 14px; }
+  .view-close { width: 52px; height: 52px; margin-left: -26px; bottom: var(--bar-bottom); }
 
   .names {
     top: 92px; bottom: calc(var(--bar-bottom) + var(--bar) + 8px);
