@@ -6,14 +6,11 @@
   const touch = matchMedia("(hover: none)");
 
   // ---------- Products (edit this list to add more) ----------
-  // line: the one-liner in the pop-up. links: mac, ios, windows, web. An empty link shows as "Soon"; delete it to hide that button.
-  // PLACEHOLDERS: the lines and links below are waiting for the real ones.
-  const LINE = "One line about this app goes here.";
   const products = [
-    { name: "Stashbar", color: "#E4F222", logo: "stashbar.svg", logoSmall: "stashbar-small.svg", line: LINE, links: { mac: "", ios: "", windows: "", web: "" } },
-    { name: "Droplet", color: "#141414", line: LINE, links: { mac: "", ios: "", windows: "", web: "" } },
-    { name: "Unscroll", color: "#838383", line: LINE, links: { mac: "", ios: "", windows: "", web: "" } },
-    { name: "Swatchly", color: "#D9D9D9", line: LINE, links: { mac: "", ios: "", windows: "", web: "" } },
+    { name: "Stashbar", color: "#E4F222", logo: "stashbar.svg", logoSmall: "stashbar-small.svg" },
+    { name: "Droplet", color: "#141414" },
+    { name: "Unscroll", color: "#838383" },
+    { name: "Swatchly", color: "#D9D9D9" },
   ];
   const listOrder = [1, 0, 2, 3]; // order of the names in the List view (Figma: Droplet, Stashbar, Unscroll, Swatchly)
   // The button starts with the count from Figma frame 15 (07); picking a menu row shows that row's count.
@@ -84,9 +81,8 @@
     if (j >= products.length) el.setAttribute("aria-hidden", "true");
     el.innerHTML = `<div class="lift" style="background:${p.color}">${p.logo ? `<img class="logo-img" src="${p.logo}" alt="${p.name}" draggable="false">` : ""}</div>`;
     el.addEventListener("click", () => {
-      if (!dealt || el._v == null || el._v < 0) return;
+      if (!dealt || el._v == null || el._v < 0.5) return;
       userInput();
-      if (el._v < 0.5) { pop.open(j % products.length); return; } // the front card opens; a card behind comes forward
       want += Math.round(el._v);
     });
     stack.appendChild(el);
@@ -195,7 +191,6 @@
       if (i < n) { el.tabIndex = 0; el.setAttribute("role", "button"); } else el.setAttribute("aria-hidden", "true");
       el.addEventListener("focus", () => { if (el.matches(":focus-visible")) { glide(y + mod(i * pitch - y, n * pitch)); hover(el); } });
       el.addEventListener("blur", () => { if (!centred) hover(null); });
-      el.addEventListener("click", () => pick(el));
       track.appendChild(el);
       names.push(el);
     }
@@ -219,12 +214,6 @@
     function paint() {
       names.forEach((e) => e.classList.toggle("on", centred ? e === hovered : e._p === active));
       previews.forEach((e, i) => e.classList.toggle("on", !!hovered && i === hovered._p));
-    }
-    // A name opens its pop-up. On small screens a name that is not in the middle first moves there.
-    function pick(el) {
-      if (!centred || el === hovered) { pop.open(el._p); return; }
-      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
-      glide(y + r.top + r.height / 2 - b.top - boxH / 2);
     }
     function glide(target, secs = GLIDE) { from = y; to = target; dur = secs; t = reduced ? dur : 0; if (reduced) y = to; dirty = true; }
 
@@ -293,7 +282,7 @@
       const f = finger; finger = null;
       if (f.moved < 8) {
         const el = e.target.closest(".name");
-        if (el) { e.preventDefault(); pick(el); } // no second click after the tap
+        if (el && centred) { const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); glide(y + r.top + r.height / 2 - b.top - boxH / 2); }
       } else if (e.timeStamp - f.time < 80) glide(y + clamp(f.vel, -4, 4) * 250, 1); // starts at the finger's speed
     });
     box.addEventListener("touchcancel", () => { finger = null; });
@@ -345,7 +334,6 @@
   // ---------- Input (same thresholds as the reference) ----------
   let acc = 0, lastWheel = 0, fired = 0, wheelDir = 0;
   addEventListener("wheel", (e) => {
-    if (pop.on) return;
     e.preventDefault();
     if (!dealt) return;
     userInput();
@@ -366,9 +354,7 @@
   }, { passive: false });
 
   addEventListener("keydown", (e) => {
-    if (!dealt || pop.on) return;
-    if (e.key === "Enter" && e.target === stack) { e.preventDefault(); userInput(); pop.open(mod(want, N) % products.length); return; }
-    if (e.key === "Enter" && list.on && e.target.closest(".name")) { e.preventDefault(); pop.open(e.target.closest(".name")._p); return; }
+    if (!dealt) return;
     // Inside the apps menu, arrows move between rows and space/enter press buttons as usual.
     if (e.target instanceof Element && e.target.closest(".menu, .filter")) {
       const rs = [...document.querySelectorAll(".menu .row")], i = rs.indexOf(document.activeElement);
@@ -447,72 +433,6 @@
     if (menu.classList.contains("open") && !menu.contains(e.target) && !pill.contains(e.target)) setMenu(false);
   });
 
-  // ---------- Product pop-up: one-liner, store links and a link to share ----------
-  const pop = (() => {
-    const box = document.querySelector(".pop"), art = box.querySelector(".pop-art"), get = box.querySelector(".pop-get"), share = box.querySelector(".pop-share");
-    const url = box.querySelector(".pop-url"), said = share.querySelector(".said"), rest = [".header", ".stage", ".names", ".filter"].map((s) => document.querySelector(s));
-    const LABEL = { mac: "Mac App Store", ios: "App Store", windows: "Windows", web: "Website" };
-    const ua = navigator.userAgent, device = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "web";
-    const canShare = touch.matches && !!navigator.share;
-    const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const linkTo = (p) => `${location.origin}/#${slug(p)}`;
-    let now = null, from = null, timer = 0;
-
-    function button(k, href) {
-      const el = document.createElement(href ? "a" : "span");
-      el.className = "pop-link";
-      if (href) { el.href = href; el.target = "_blank"; el.rel = "noopener"; }
-      el.innerHTML = `<svg aria-hidden="true"><use href="#i-${k}"/></svg><span>${LABEL[k]}</span>${href ? '<svg class="go" aria-hidden="true"><use href="#i-go"/></svg>' : '<em>Soon</em>'}`;
-      return el;
-    }
-    function open(i) {
-      if (now) return;
-      const p = now = products[i];
-      from = document.activeElement;
-      art.style.background = p.color;
-      art.innerHTML = p.logo ? `<img src="${p.logo}" alt="">` : "";
-      box.querySelector("h2").textContent = p.name;
-      box.querySelector(".pop-line").textContent = p.line;
-      // The store for the visitor's own device comes first, in black
-      const links = Object.entries(p.links), first = links.find(([k, v]) => k === device && v) || links.find(([, v]) => v) || links.find(([k]) => k === device) || links[0];
-      get.replaceChildren(...[first, ...links.filter((l) => l !== first)].filter(Boolean).map(([k, v]) => button(k, v)));
-      url.textContent = linkTo(p).replace(/^https?:\/\//, "");
-      said.textContent = canShare ? "Share" : "Copy link";
-      history.replaceState(null, "", "#" + slug(p));
-      box.classList.add("open"); box.setAttribute("aria-hidden", "false");
-      rest.forEach((e) => { e.inert = true; });
-      box.querySelector(".pop-close").focus({ preventScroll: true });
-    }
-    function shut() {
-      if (!now) return;
-      now = null;
-      history.replaceState(null, "", location.pathname + location.search);
-      box.classList.remove("open"); box.setAttribute("aria-hidden", "true");
-      rest.forEach((e) => { e.inert = false; });
-      if (from && from !== body) from.focus({ preventScroll: true }); else document.activeElement.blur();
-    }
-    share.addEventListener("click", async () => {
-      const p = now, link = linkTo(p);
-      if (canShare) { navigator.share({ title: p.name, url: link }).catch(() => {}); return; }
-      let ok = true;
-      try { await navigator.clipboard.writeText(link); } catch { ok = false; getSelection().selectAllChildren(url); } // no access to the clipboard: select the link instead
-      said.textContent = ok ? "Copied" : "Press copy";
-      clearTimeout(timer); timer = setTimeout(() => { said.textContent = "Copy link"; }, 1800);
-    });
-    box.querySelector(".pop-close").addEventListener("click", shut);
-    box.addEventListener("click", (e) => { if (e.target === box) shut(); });
-    addEventListener("keydown", (e) => {
-      if (!now) return;
-      if (e.key === "Escape") { shut(); return; }
-      if (e.key !== "Tab") return;
-      const f = [...box.querySelectorAll("a, button")], i = f.indexOf(document.activeElement); // Tab stays inside the pop-up
-      e.preventDefault(); f[mod(i + (e.shiftKey ? -1 : 1), f.length)].focus();
-    });
-    const asked = () => products.findIndex((p) => "#" + slug(p) === location.hash); // the product in a shared link, or -1
-    addEventListener("hashchange", () => { const i = asked(); if (i >= 0 && dealt) { shut(); open(i); } });
-    return { get on() { return !!now; }, open, asked };
-  })();
-
   // ---------- Intro: wordmark melts in → TLAB → moves to the top → cards deal in ----------
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const outCubic = (x) => 1 - Math.pow(1 - x, 3);
@@ -520,11 +440,9 @@
   function dealIn() {
     if (dealt) return;
     dealt = true;
-    const shared = pop.asked();
-    if (shared >= 0) { S = want = shared; setTimeout(() => pop.open(shared), reduced ? 0 : 700); } // a shared link: that card in front, then its pop-up
     render(S);
     dealCards();
-    auto = !reduced && shared < 0;
+    auto = !reduced;
     autoNext = performance.now() + 1500;
   }
 
@@ -578,7 +496,7 @@
   async function intro() {
     const back = sessionStorage.getItem("tlab-skip-intro"); // coming from another page of the site: no long intro
     sessionStorage.removeItem("tlab-skip-intro");
-    if (reduced || back || pop.asked() >= 0) { logo.style.transform = "none"; finish(); return; }
+    if (reduced || back) { logo.style.transform = "none"; finish(); return; }
     const r = logo.getBoundingClientRect();
     logo.style.transform = `translateY(${innerHeight / 2 - (r.top + r.height / 2)}px)`; // Figma frame 1: 280 × 40, centred
     introGoo = { t0: performance.now(), ms: 99999, fn: () => 1.4 };
