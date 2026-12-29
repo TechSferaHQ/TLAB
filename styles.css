@@ -439,6 +439,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
     position: absolute; right: 0; top: 0; z-index: 30; display: block; width: 48px; height: 48px;
     background: var(--ink);
   }
+  .built { z-index: 20; } /* stays readable over the open menu, like the logo */
   .burger i {
     position: absolute; left: 15px; top: 23px; width: 18px; height: 2px; background: var(--light);
     transition: transform 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -450,12 +451,12 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
 
   /* The nav opens as a full page of big links */
   .nav {
-    position: fixed; inset: 0; z-index: 15; justify-content: center; gap: 34px; padding: 0 24px; background: var(--bg);
+    position: fixed; inset: 0; z-index: 15; justify-content: center; align-items: center; gap: 34px; padding: 0 24px; background: var(--bg);
     opacity: 0; visibility: hidden; transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.3s;
   }
   .nav-open .nav { opacity: 1; visibility: visible; transition: opacity 0.28s var(--ease-out), visibility 0s; }
   .header .nav a {
-    height: auto; gap: 14px; padding: 4px 0; font-size: min(44px, 11vw, 11vh); letter-spacing: -0.035em;
+    position: relative; height: auto; gap: 0; padding: 4px 0; font-size: min(44px, 11vw, 11vh); letter-spacing: -0.035em;
     opacity: 0; transform: translateY(14px); transition: opacity 0.17s, transform 0.21s; transition-delay: 0s;
   }
   .nav-open .nav a {
@@ -463,7 +464,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
     transition-delay: calc((var(--i) - 1) * 45ms);
   }
   .nav .t { height: auto; }
-  .nav a::after { width: 24px; height: 24px; -webkit-mask-size: 24px 24px; mask-size: 24px 24px; }
+  .nav a::after { position: absolute; left: calc(100% + 14px); top: calc(50% - 12px); width: 24px; height: 24px; -webkit-mask-size: 24px 24px; mask-size: 24px 24px; }
 
   .pop { padding: 20px 16px calc(var(--bar-bottom) + 72px); }
   .pop-panel { width: 420px; height: auto; grid-template: auto auto auto / minmax(0, 1fr); }
@@ -478,7 +479,15 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .pop-close { bottom: var(--bar-bottom); width: 164px; height: 52px; }
   .pop.open .pop-close { width: 52px; }
   .page .header { position: absolute; }
-  .call { display: none; }
+  /* Book a call waits at the bottom of the open menu and comes up right after the links */
+  .header .call {
+    position: fixed; z-index: 16; left: 20px; right: 20px; top: auto; bottom: var(--bar-bottom); width: auto;
+    opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.17s, transform 0.21s, visibility 0s linear 0.3s; transition-delay: 0s, 0s, 0s;
+  }
+  .nav-open .header .call {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity 0.32s var(--ease-out) 135ms, transform 0.42s var(--ease-out) 135ms, visibility 0s;
+  }
   @media (min-height: 501px) { .about { min-height: 520px; padding: 128px var(--edge) max(32px, env(safe-area-inset-bottom)) !important; } .figure { top: calc(50% + 48px); width: min(74vw, (100svh - 160px - 4.8 * var(--text) - 120px) * 1.11); } }
   @media (max-height: 500px) { .about { --text: 22px; min-height: 320px; padding: 96px var(--edge) 20px !important; } .figure { width: min(34vw, 100svh - 130px); } } /* a phone on its side */
   /* TECHSFERA and LAB both fill the width. The two rows are 0.715 of that width high, so the water line sits low enough to keep them under the logo. */
