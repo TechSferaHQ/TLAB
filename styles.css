@@ -101,6 +101,7 @@ a { color: inherit; text-decoration: none; }
    without a mouse the same label pops up above the button. */
 .later .t { filter: blur(1.6px); opacity: 0.7; }
 .later-word {
+  text-transform: uppercase;
   position: absolute; left: 50%; bottom: calc(100% + 14px); display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px 0 16px;
   background: var(--ink); color: var(--light); font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none;
   opacity: 0; transform: translate(-50%, 10px) scale(0.9); transition: opacity 0.2s ease, transform 0.45s var(--ease-out);
@@ -223,11 +224,11 @@ a { color: inherit; text-decoration: none; }
   opacity: 0; transform: scale(0.96); transform-origin: 100% 50%;
   transition: opacity 0.22s, transform 0.42s var(--ease-out);
 }
-.preview-card img { width: 212.7px; height: 40px; display: block; }
+.preview-card img { width: 219.2px; height: 40px; display: block; }
 .list-on .preview-card.on { opacity: 1; transform: none; }
 
 /* ---------- Product pop-up ---------- */
-.pop { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 30px 16px 111px; visibility: hidden; transition: visibility 0s linear 0.5s; }
+.pop { text-transform: uppercase; position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 30px 16px 111px; visibility: hidden; transition: visibility 0s linear 0.5s; }
 .pop.open { visibility: visible; transition: none; }
 .pop::before { content: ""; position: absolute; inset: 0; background: rgba(237, 237, 237, 0.7); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
 .pop.open::before { opacity: 1; }
@@ -260,7 +261,7 @@ a { color: inherit; text-decoration: none; }
 .go .out { width: calc(var(--h) - 4px); height: calc(var(--h) - 4px); }
 .go .out svg + svg { transform: translate(-60px, 60px); }
 .go-on { flex: none; width: 26px; height: 26px; }
-.go-t { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.go-t { flex: 1; min-width: 0; display: grid; gap: 7px; font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; }
 .go-t b { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
 .go-t span { opacity: 0.66; transition: opacity 0.3s ease; }
 /* Hover: the same move as Book a call. Orange slides out from behind the white square. */
@@ -304,6 +305,7 @@ a { color: inherit; text-decoration: none; }
 .cursor.over .cursor-ring { width: 48px; height: 48px; opacity: 1; }
 .cursor-swing { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
 .cursor-tip {
+  text-transform: uppercase;
   position: absolute; left: 38px; top: 0; display: flex; align-items: center; gap: 8px; min-width: max-content;
   padding: 14px 18px; background: var(--ink); color: var(--light); font-size: 15px; font-weight: 600;
   opacity: 0; transform: translateY(-50%) scale(0.86); transform-origin: 0 50%;
@@ -330,37 +332,30 @@ a { color: inherit; text-decoration: none; }
 .page a { transition: color 0.25s ease; }
 .page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* About: one big sentence, staggered over the whole page */
-.about { display: flex; flex-direction: column; justify-content: center; padding-top: 150px !important; padding-bottom: 70px !important; }
-.about h1 { font-size: min(7.5vw, 12.4vh, 176px); font-weight: 600; line-height: 1.22; letter-spacing: -0.05em; }
-.ln { display: block; }
-.ln.end { text-align: right; }
-.w { display: inline-block; white-space: nowrap; opacity: 0; filter: blur(0.14em); transform: translateY(0.35em); }
-.ready .w { opacity: 1; filter: none; transform: none; transition: opacity 0.6s ease calc(0.15s + var(--n) * 45ms), filter 0.8s ease calc(0.15s + var(--n) * 45ms), transform 0.9s var(--ease-out) calc(0.15s + var(--n) * 45ms); }
-.ready.in .w { transition: opacity 0.4s ease, filter 0.45s ease, color 0.25s ease; transition-delay: calc(var(--d, 0) * 28ms), calc(var(--d, 0) * 28ms), 0s; }
-/* Point at a word: it turns orange, the others go out of focus, the nearest first (--d is set in about.js) */
-@media (hover: hover) {
-  .in .about h1:has(.key:hover) .w:not(:hover) { opacity: 0.32; filter: blur(0.07em); }
-  .in .key:hover { color: var(--accent); }
+/* About: the figure of square pixels stands in the middle (drawn in about.js, on a canvas over the whole page);
+   the tagline runs diagonally past it, the first half at the top left and the second half at the bottom right */
+.about { --text: min(2.65vw, 5.6vh, 56px); display: grid; height: 100vh; height: 100svh; min-height: 560px; padding: 168px var(--edge) 40px !important; }
+.pixels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.figure { position: absolute; left: 50%; top: calc(50% + 40px); translate: -50% -50%; width: min(34vw, 100vh - 210px); aspect-ratio: 1; }
+.about h1 { position: relative; display: flex; flex-direction: column; justify-content: space-between; font-size: var(--text); font-weight: 600; line-height: 1.2; letter-spacing: -0.045em; text-transform: uppercase; }
+.half { display: block; }
+.half + .half { text-align: right; }
+/* Tablets and phones: the figure sits between the two halves */
+@media (max-width: 900px) and (min-height: 501px) {
+  .about { --text: clamp(22px, min(7vw, 5vh), 48px); padding: 150px var(--edge) max(40px, env(safe-area-inset-bottom)) !important; }
+  .figure { top: calc(50% + 55px); width: min(74vw, 100svh - 190px - 4.8 * var(--text) - 40px); }
 }
-.ltr { transition: color 0.25s ease; }
-.ltr svg { display: inline-block; height: auto; overflow: visible; vertical-align: -0.02em; }
-.w.ltr { margin-left: 0.08em; }
-.about h1 .ltr:hover { color: var(--accent); }
-.dot { margin-left: -0.05em; }
-/* Tiles: small blocks, square corners. They open once with the sentence, then stay still;
-   point at the word and its icon does its job once (about.js) */
-.tile { display: inline-grid; place-items: center; width: 1.16em; height: 0.76em; margin-right: 0.16em; vertical-align: top; margin-top: 0.23em; overflow: hidden; clip-path: inset(0 50%); }
-.ready .tile { clip-path: inset(0); transition: clip-path 0.9s var(--ease-out) 0.55s; }
-.tile svg { width: 0.42em; height: 0.42em; overflow: visible; }
-.pen { transform-origin: 1.75px 22.25px; }
-.pen-line, .typed { opacity: 0; }
-.slash, .sq { transform-box: fill-box; transform-origin: 50% 50%; }
-.typed rect { transform-box: fill-box; transform-origin: 0 50%; }
-.typed .o { fill: var(--accent); }
-.tile.hot { background: var(--accent); color: #fff; }
-.tile.ink { background: var(--ink); color: var(--light); }
-.tile.pale { background: #fff; color: var(--ink); }
+.ln { display: block; }
+}
+.ln { display: block; white-space: nowrap; }
+.w { display: inline-block; white-space: nowrap; opacity: 0; transform: translateY(0.5em); }
+.ready .w { opacity: 1; transform: none; transition: opacity 0.6s ease calc(0.5s + var(--n) * 35ms), transform 0.9s var(--ease-out) calc(0.5s + var(--n) * 35ms), color 0.3s ease; }
+.about .key { transition: color 0.3s ease; }
+.ready .w.key { transition: opacity 0.6s ease calc(0.5s + var(--n) * 35ms), transform 0.9s var(--ease-out) calc(0.5s + var(--n) * 35ms), color 0.3s ease; }
+@media (hover: hover) { .about a.key:hover { color: var(--accent); } }
+.about .ltr { color: inherit; text-decoration: none; }
+.about .ltr { margin-left: 0.1em; }
+.about .ltr svg { display: inline-block; height: auto; vertical-align: baseline; }
 
 /* Contact: the word stands on water, the surface is at --floor */
 /* Book a call (Figma 52:1443): 201 x 61, a white 57px square with the arrow, 2px from the edge */
@@ -481,9 +476,8 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .pop.open .pop-close { width: 52px; }
   .page .header { position: absolute; }
   .call { display: none; }
-  .about { padding-top: 120px !important; padding-bottom: 60px !important; }
-  .about h1 { font-size: clamp(34px, min(11.1vw, 13.6vh), 58px); line-height: 1.26; }
-  .ln { display: inline; }
+  @media (min-height: 501px) { .about { min-height: 520px; padding: 128px var(--edge) max(32px, env(safe-area-inset-bottom)) !important; } .figure { top: calc(50% + 48px); width: min(74vw, 100svh - 160px - 4.8 * var(--text) - 36px); } }
+  @media (max-height: 500px) { .about { --text: 22px; min-height: 320px; padding: 96px var(--edge) 20px !important; } .figure { width: min(34vw, 100svh - 130px); } } /* a phone on its side */
   /* TECHSFERA and LAB both fill the width. The two rows are 0.715 of that width high, so the water line sits low enough to keep them under the logo. */
   .contact { --floor: max(50svh, 71.5vw + 92px); --deep: 0.32; min-height: calc(var(--floor) + 332px) !important; }
   .word { --w: calc((100vw - 2 * var(--edge)) / 0.734); flex-direction: column; align-items: center; gap: 10px; }
