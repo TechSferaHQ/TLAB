@@ -427,9 +427,9 @@
     // Where the clicked card is, seen from the big tile. Without a card the tile grows out of its own middle.
     function start() {
       const b = hero.getBoundingClientRect(), r = card ? card.getBoundingClientRect() : { left: b.left + b.width * 0.06, top: b.top + b.height * 0.06, width: b.width * 0.88, height: b.height * 0.88 };
-      return { left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: card ? `${(24 * r.width / 559).toFixed(1)}px` : getComputedStyle(skin).borderRadius, opacity: card ? 1 : 0 };
+      return { left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, height: `${r.height}px`, opacity: card ? 1 : 0 };
     }
-    const full = () => ({ left: "0px", top: "0px", width: `${hero.offsetWidth}px`, height: `${hero.offsetHeight}px`, borderRadius: getComputedStyle(skin).borderRadius, opacity: 1 });
+    const full = () => ({ left: "0px", top: "0px", width: `${hero.offsetWidth}px`, height: `${hero.offsetHeight}px`, opacity: 1 });
 
     // One tile per platform: a link, or "Launching soon"
     function tile(k, i) {
