@@ -19,8 +19,7 @@
 html, body { height: 100%; overscroll-behavior: none; }
 
 body {
-  /* Fluted-glass backdrop (Figma frame 14): one exported 360px group of ten 36px strips, repeated across. */
-  background: url(flutes.png) 0 0 / 360px 100% repeat-x fixed, var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
   font-weight: 600;
