@@ -334,16 +334,16 @@ a { color: inherit; text-decoration: none; }
 
 /* About: the figure of square pixels stands in the middle (drawn in about.js, on a canvas over the whole page);
    the tagline runs diagonally past it, the first half at the top left and the second half at the bottom right */
-.about { --text: min(2.65vw, 5.6vh, 56px); display: grid; height: 100vh; height: 100svh; min-height: 560px; padding: 168px var(--edge) 40px !important; }
+.about { --text: min(max(2.65vw, min(3vw, 34px)), 5.6vh, 56px); display: grid; height: 100vh; height: 100svh; min-height: 560px; padding: 168px var(--edge) 40px !important; }
 .pixels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.figure { position: absolute; left: 50%; top: calc(50% + 40px); translate: -50% -50%; width: min(34vw, 100vh - 210px); aspect-ratio: 1; }
+.figure { position: absolute; left: 50%; top: calc(50% + 40px); translate: -50% -50%; width: min(34vw, 100vh - 210px, 100vw - 2 * var(--edge) - 21 * var(--text) - 48px); aspect-ratio: 1; }
 /* The text starts level with the first row of squares and ends level with the last (--from and --tall come from about.js) */
 .about h1 { position: absolute; left: var(--edge); right: var(--edge); top: var(--from, 168px); height: var(--tall, 60vh); display: flex; flex-direction: column; justify-content: space-between; font-size: var(--text); font-weight: 600; line-height: 1.2; letter-spacing: -0.045em; text-transform: uppercase; }
 .half { display: block; }
 .half + .half { text-align: right; }
 .about .dot { margin-left: 2px; }
 /* Tablets and phones: one half above the figure, one below, each 60px from its squares (--air) */
-@media (max-width: 900px) and (min-height: 501px) {
+@media (max-width: 900px) and (min-height: 501px), (max-width: 1300px) and (min-height: 700px) and (max-aspect-ratio: 3/2) {
   .about { --text: clamp(22px, min(7vw, 5vh), 48px); padding: 150px var(--edge) max(40px, env(safe-area-inset-bottom)) !important; }
   .about h1 { --air: 60px; top: calc(var(--from, 300px) - var(--air) - 2.4 * var(--text)); height: calc(var(--tall, 240px) + 2 * var(--air) + 4.8 * var(--text)); }
   .figure { top: calc(50% + 55px); width: min(74vw, (100svh - 190px - 4.8 * var(--text) - 120px) * 1.11); }
