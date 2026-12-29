@@ -3,7 +3,8 @@
 
   // ---------- The shorts (edit this list) ----------
   // A real one looks like this (shape = width / height, a vertical short is 9 / 16):
-  //   { title: "Name", by: "Creator", link: "https://…", kind: "motion", shape: 9 / 16, image: "shorts/name.webp", video: "shorts/name.mp4" }
+  //   { title: "Name", by: "@theirname", link: "https://x.com/theirname/status/…", kind: "motion", shape: 9 / 16, image: "shorts/name.webp", video: "shorts/name.mp4" }
+  // Opened, it shows "by" (the creator's username on X, Dribbble…, opening the original post) with the category under it.
   // Everything below is a sample drawn in code (see "Sample art"), to be replaced.
   const kinds = [["motion", "Motion"], ["interface", "Interface"], ["branding", "Branding"], ["illustration", "Illustration"]];
   const K = "#141414", O = "#f84620", Y = "#e4f222", G = "#838383", D = "#d9d9d9", W = "#fafafa";
@@ -194,7 +195,7 @@
     cells = layout.cells.map((c) => {
       const p = pieces[c.p], el = document.createElement("button"), pic = document.createElement("span");
       el.type = "button"; el.className = "work"; pic.className = "pic";
-      el.setAttribute("aria-label", p.title);
+      el.setAttribute("aria-label", p.by ? `${p.title} by ${p.by}` : p.title);
       if (seen.has(c.p)) { el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); }
       seen.add(c.p);
       pic.appendChild(still(p)); el.appendChild(pic); wall.appendChild(el);
@@ -357,15 +358,11 @@
     coast = null; at.tx = at.x; at.ty = at.y;
     if (cell.stop) { cell.stop(); cell.stop = null; }
     media.textContent = ""; media.appendChild(still(p));
-    view.querySelector("h2").textContent = p.title;
-    const by = view.querySelector(".view-by");
-    by.textContent = p.by ? "By " : "Sample";
-    if (p.by) {
-      const a = document.createElement(p.link ? "a" : "span");
-      a.textContent = p.by;
-      if (p.link) { a.href = p.link; a.target = "_blank"; a.rel = "noopener"; }
-      by.appendChild(a);
-    }
+    const who = document.createElement(p.link ? "a" : "span");
+    who.textContent = p.by || "@username"; // the samples have no creator yet
+    if (p.link) { who.href = p.link; who.target = "_blank"; who.rel = "noopener"; }
+    view.querySelector("h2").replaceChildren(who);
+    view.querySelector(".view-kind").textContent = kinds.find(([k]) => k === p.kind)[1];
     view.hidden = false; fitView(p);
     shown = { cell, stop: play(p, media, 900) };
     const fr = frames(cell);
