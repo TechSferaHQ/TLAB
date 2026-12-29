@@ -30,6 +30,8 @@
     const c = Math.max(4, Math.floor(f.width / N)); // whole pixels, so every square is crisp
     const next = { x: Math.round(f.left - m.left + (f.width - c * N) / 2), y: Math.round(f.top - m.top + (f.height - c * N) / 2), c };
     if (shape >= 0) dots.forEach((d) => { d.x = next.x + d.cell[0] * c; d.y = next.y + d.cell[1] * c; d.vx = d.vy = 0; });
+    canvas.parentElement.style.setProperty("--from", `${next.y + c + 1}px`); // the pen fills rows 1 to 27 of the board
+    canvas.parentElement.style.setProperty("--tall", `${c * 27 - 2}px`);
     box = next; awake = true;
   };
   const form = (i) => {
