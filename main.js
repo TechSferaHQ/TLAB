@@ -414,68 +414,50 @@
   addEventListener("resize", fit);
   fit();
 
-  // ---------- Product pop-up: the card grows into it; the Card/List toggle shrinks into its close button ----------
+  // ---------- Product pop-up: the card grows into the big tile, the other tiles follow; the Card/List toggle shrinks into the close button ----------
   const pop = (() => {
-    const box = document.querySelector(".pop"), panel = box.querySelector(".pop-panel"), skin = box.querySelector(".pop-skin"), icon = box.querySelector(".pop-icon");
-    const sw = box.querySelector(".pop-on"), get = box.querySelector(".pop-get"), close = box.querySelector(".pop-close");
+    const box = document.querySelector(".pop"), hero = box.querySelector(".pop-hero"), skin = box.querySelector(".pop-skin"), icon = box.querySelector(".pop-icon");
+    const name = box.querySelector("h2"), go = box.querySelector(".pop-go"), close = box.querySelector(".pop-close");
     const rest = [".header", ".stage", ".names", ".toggle"].map((s) => document.querySelector(s));
-    const PLACE = { // name on the switch, button with a link, button without one
-      ios: ["iPhone", "Download from App Store", "Launching soon on iPhone"],
-      mac: ["Mac", "Download from App Store", "Launching soon on Mac"],
-      windows: ["Windows", "Download for Windows", "Launching soon on Windows"],
-      web: ["Web", "Open in browser", "Launching soon on web"],
-    };
-    const ua = navigator.userAgent, device = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "web";
-    const GROW = { duration: 620, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" };
-    let now = null, card = null, from = null, busy = false, at = "";
+    const PLACE = { ios: ["iPhone", "Download from App Store"], mac: ["Mac", "Download from App Store"], windows: ["Windows", "Download"], web: ["Web", "Open in browser"] };
+    const GROW = { duration: 700, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" };
+    const OUT = '<svg width="14" height="14"><use href="#i-out"/></svg>';
+    let now = null, card = null, from = null, busy = false;
 
-    // Where the clicked card is, seen from the panel. Without a card the pop-up grows out of its own middle.
+    // Where the clicked card is, seen from the big tile. Without a card the tile grows out of its own middle.
     function start() {
-      const b = panel.getBoundingClientRect(), r = card ? card.getBoundingClientRect() : { left: b.left + b.width * 0.06, top: b.top + b.height * 0.06, width: b.width * 0.88, height: b.height * 0.88 };
-      return { left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: `${(card ? 24 * r.width / 559 : 36).toFixed(1)}px`, background: card ? now.color : "#fff", opacity: card ? 1 : 0 };
+      const b = hero.getBoundingClientRect(), r = card ? card.getBoundingClientRect() : { left: b.left + b.width * 0.06, top: b.top + b.height * 0.06, width: b.width * 0.88, height: b.height * 0.88 };
+      return { left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: card ? `${(24 * r.width / 559).toFixed(1)}px` : getComputedStyle(skin).borderRadius, opacity: card ? 1 : 0 };
     }
-    const full = () => ({ left: "0px", top: "0px", width: `${panel.offsetWidth}px`, height: `${panel.offsetHeight}px`, borderRadius: getComputedStyle(skin).borderRadius, background: "#fff", opacity: 1 });
+    const full = () => ({ left: "0px", top: "0px", width: `${hero.offsetWidth}px`, height: `${hero.offsetHeight}px`, borderRadius: getComputedStyle(skin).borderRadius, opacity: 1 });
 
-    function choose(k, quiet) {
-      const keys = Object.keys(now.links), dir = Math.sign(keys.indexOf(k) - keys.indexOf(at)) || 1, href = now.links[k];
-      at = k;
-      sw.style.setProperty("--at", keys.indexOf(k));
-      [...sw.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.on === k)));
-      const el = document.createElement(href ? "a" : "p");
-      el.className = href ? "call" : "call soon";
+    // One tile per platform: a link, or "Launching soon"
+    function tile(k, i) {
+      const href = now.links[k], el = document.createElement(href ? "a" : "p");
+      el.className = href ? "go in" : "go soon in";
+      el.style.setProperty("--i", i);
       if (href) { el.href = href; el.target = "_blank"; el.rel = "noopener"; }
       if (href === "#") el.addEventListener("click", (e) => e.preventDefault());
-      el.innerHTML = `<span class="t">${PLACE[k][href ? 1 : 2]}</span><span class="out" aria-hidden="true">${href ? '<svg width="14" height="14"><use href="#i-out"/></svg><svg width="14" height="14"><use href="#i-out"/></svg>' : "<i></i>"}</span>`;
-      get.replaceChildren(el);
-      if (quiet || reduced) return;
-      const ez = "cubic-bezier(.22,1,.36,1)";
-      el.firstChild.animate([{ transform: `translateX(${dir * 26}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: ez });
-      icon.firstChild.animate([{ transform: `translateX(${dir * 14}%) scale(.86)` }, { transform: "none" }], { duration: 650, easing: ez });
+      el.innerHTML = `<svg class="go-on" aria-hidden="true"><use href="#i-${k}"/></svg><span class="go-t"><b>${PLACE[k][0]}</b> <span>${href ? PLACE[k][1] : "Launching soon"}</span></span><span class="out" aria-hidden="true">${href ? OUT + OUT : "<i></i>"}</span>`;
+      return el;
     }
 
     function open(i, el) {
       if (now) return;
-      const p = now = products[i], keys = Object.keys(p.links);
+      const p = now = products[i];
       card = el; from = document.activeElement;
+      skin.style.background = p.color;
       icon.style.background = p.iconColor || p.color;
       icon.innerHTML = p.icon ? `<img src="${p.icon}" alt="">` : `<b style="color:${tone(p)}">${p.name[0]}</b>`;
-      box.querySelector("h2").textContent = p.name;
-      sw.hidden = keys.length < 2;
-      sw.style.setProperty("--n", keys.length);
-      sw.replaceChildren(...keys.map((k) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.dataset.on = k;
-        b.innerHTML = `<svg aria-hidden="true"><use href="#i-${k}"/></svg><span>${PLACE[k][0]}</span>`;
-        b.addEventListener("click", () => { if (at !== k) choose(k); });
-        return b;
-      }));
-      choose(keys.includes(device) ? device : keys[0], true);
+      name.textContent = p.name;
+      name.style.setProperty("--len", p.name.length);
+      go.replaceChildren(...Object.keys(p.links).map(tile));
       const s = start();
       box.classList.add("open"); box.setAttribute("aria-hidden", "false"); body.classList.add("pop-open");
       if (card) card.style.visibility = "hidden";
       rest.forEach((e) => { e.inert = true; });
       skin.innerHTML = card ? card.innerHTML : "";
-      if (!reduced && card) skin.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "both" });
+      if (!reduced && card) skin.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" });
       if (!reduced) skin.animate([s, full()], GROW).finished.then((a) => a.cancel(), () => {});
       close.focus({ preventScroll: true });
     }

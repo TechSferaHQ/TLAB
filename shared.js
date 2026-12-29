@@ -69,7 +69,7 @@ window.TLAB = (() => {
       if (soon) tip.textContent = "Coming Soon";
       if (named) tip.textContent = item.getAttribute("aria-label") || item.textContent;
       el.classList.toggle("over", !!target);
-      el.classList.toggle("light", !!target && target.matches(".call, .pop-close"));
+      el.classList.toggle("light", !!target && target.matches(".call, .pop-close, a.go"));
       el.classList.toggle("tip", named || soon);
       el.classList.toggle("left", at.x > innerWidth - 260);
     }
