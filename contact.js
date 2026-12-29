@@ -59,13 +59,13 @@
     stamp();
     stir *= Math.exp(-dt * 1.6);
     pen.clearRect(0, 0, pool.width, pool.height);
-    const gap = Math.max(9, Math.min(17, H / 11)), row = 1, k = 1 / SQUASH;
+    const gap = Math.max(6, Math.min(17, H / 11)), row = 1, k = 1 / SQUASH, calm = Math.min(1, 0.35 + H / 170); // calm: small letters sway less
     for (let y = 0; y < pool.height; y += row) {
       const d = y / dpr, deep = d / H, from = flat.height - (y + row) * k;
       if (from < 0) break;
       if (((d + t * 5) / gap) % 1 > 1.06 - deep * 0.98) continue; // the space between two stripes
       const near = Math.exp(-(((d - stirY) / 70) ** 2));
-      const sway = (1 + 9 * deep) * Math.sin(d * 0.085 - t * 1.7) + 3 * deep * Math.sin(d * 0.21 + t * 2.3) + stir * near * 12 * Math.sin(d * 0.16 - t * 9);
+      const sway = calm * ((1 + 9 * deep) * Math.sin(d * 0.085 - t * 1.7) + 3 * deep * Math.sin(d * 0.21 + t * 2.3)) + stir * near * 12 * Math.sin(d * 0.16 - t * 9);
       pen.drawImage(flat, 0, from, flat.width, row * k, sway * dpr, y, flat.width, row);
     }
   }

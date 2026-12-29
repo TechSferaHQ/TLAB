@@ -491,9 +491,9 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   @media (min-height: 501px) { .about { min-height: 520px; padding: 128px var(--edge) max(32px, env(safe-area-inset-bottom)) !important; } .figure { top: calc(50% + 48px); width: min(74vw, (100svh - 160px - 4.8 * var(--text) - 120px) * 1.11); } }
   @media (max-height: 500px) { .about { --text: 22px; min-height: 320px; padding: 96px var(--edge) 20px !important; } .figure { width: min(34vw, 100svh - 130px); } } /* a phone on its side */
   /* TECHSFERA and LAB both fill the width. The two rows are 0.715 of that width high, so the water line sits low enough to keep them under the logo. */
-  .contact { --floor: max(50svh, 71.5vw + 92px); --deep: 0.32; min-height: calc(var(--floor) + 332px) !important; }
-  .word { --w: calc((100vw - 2 * var(--edge)) / 0.734); flex-direction: column; align-items: center; gap: 10px; }
-  .word-lab { width: calc(100vw - 2 * var(--edge)); }
+  .contact { --floor: max(41svh, 12.8vw + 140px); min-height: max(560px, var(--floor) + 320px) !important; }
+  .word { --w: calc(100vw - 2 * var(--edge)); } /* the whole logo on one line, edge to edge */
+  .pool { height: calc((100vw - 2 * var(--edge)) * 0.13); } /* as deep as its reflection */
   .chips { left: calc(50% - 2.5 * var(--chip) - 17px); right: auto; width: calc(5 * var(--chip) + 34px); top: calc(var(--floor) + (100% - var(--floor)) * 0.37); flex-wrap: wrap; gap: 8px; --chip: min(58px, (100vw - 2 * var(--edge) - 68px) / 5); }
   .chip { width: var(--chip); height: var(--chip); font-size: 16px; }
   .chip svg { width: 25px; height: 25px; }
@@ -520,9 +520,9 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
 }
 /* Contact on a phone held sideways: the logo in one row again */
 @media (max-height: 500px) and (min-width: 560px) {
-  .contact { --floor: max(50svh, 310px); min-height: 660px !important; }
-  .word-lab { width: calc(var(--w) * 0.266); }
-  .word { --w: min(100vw - 2 * var(--edge) - 40px, 1000px); flex-direction: row; align-items: flex-end; gap: 0; }
+  .contact { --floor: max(50svh, 310px); --deep: 0.32; min-height: 660px !important; }
+  .pool { height: calc((100% - var(--floor)) * var(--deep)); }
+  .word { --w: min(100vw - 2 * var(--edge) - 40px, 1000px); }
 }
 @media (max-width: 350px) { .go { gap: 11px; padding-left: 16px; } .go .out { width: 58px; } .go::before { left: calc(100% - 58px); } .notes { left: 26px; right: 26px; font-size: 10px; white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) {
