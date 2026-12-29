@@ -112,5 +112,45 @@ window.TLAB = (() => {
   addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
   phone.addEventListener("change", () => setNav(false));
 
-  return { body, logo, reduced, phone, clamp, mod, smooth, goo, wm, wordmarkTick, cursorTick };
+  // ---------- Small motions ----------
+  // Cut a word into letters (.ro, --k is the number). Each letter keeps the exact place it had, so the kerning does not change.
+  function split(el) {
+    const text = el.textContent, node = el.firstChild, size = parseFloat(getComputedStyle(el).fontSize), r = document.createRange();
+    const left = (n, i) => { r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect().left; };
+    const zoom = el.offsetWidth / el.getBoundingClientRect().width || 1; // the word may sit in something scaled
+    const want = [...text].map((_, i) => left(node, i));
+    el.innerHTML = `<span class="sr"></span><span class="ros" aria-hidden="true"></span>`;
+    el.firstChild.textContent = text;
+    const ros = [...text].map((c, i) => {
+      const s = document.createElement("span");
+      s.className = "ro"; s.textContent = c === " " ? "\u00a0" : c; s.dataset.c = s.textContent; s.style.setProperty("--k", i);
+      el.lastChild.appendChild(s);
+      return s;
+    });
+    ros.forEach((s, i) => { s.style.marginLeft = `${((want[i] - left(s.firstChild, 0)) * zoom / size).toFixed(4)}em`; });
+  }
+  // Menu words and Book a call: the letters roll up one after the other (the hover is in styles.css)
+  if (!reduced && matchMedia("(hover: hover)").matches && !phone.matches) {
+    document.fonts.ready.then(() => document.querySelectorAll(".nav .t, .call .t").forEach((t) => { split(t); t.classList.add("roll"); }));
+  }
+  // Buttons give a little when pressed and spring back
+  if (!reduced) {
+    let held = null;
+    const free = () => {
+      if (!held) return;
+      held.animate([{ scale: 0.95 }, { scale: 1.025, offset: 0.4 }, { scale: 0.995, offset: 0.7 }, { scale: 1 }], { duration: 480, easing: "ease-out" });
+      held.getAnimations().filter((a) => a.id === "press").forEach((a) => a.cancel());
+      held = null;
+    };
+    addEventListener("pointerdown", (e) => {
+      const el = e.target.closest(".call, a.go, .pop-close, .toggle, .chip, .burger");
+      if (!el) return;
+      held = el;
+      el.animate([{ scale: 1 }, { scale: 0.95 }], { id: "press", duration: 110, easing: "ease-out", fill: "forwards" });
+    });
+    addEventListener("pointerup", free);
+    addEventListener("pointercancel", free);
+  }
+
+  return { body, logo, reduced, phone, clamp, mod, smooth, goo, wm, wordmarkTick, cursorTick, split };
 })();

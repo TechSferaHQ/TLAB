@@ -1,5 +1,5 @@
 (() => {
-  const { body, logo, reduced, phone, clamp, mod, goo, wm, wordmarkTick, cursorTick } = window.TLAB; // shared.js
+  const { body, logo, reduced, phone, clamp, mod, goo, wm, wordmarkTick, cursorTick, split } = window.TLAB; // shared.js
   const stage = document.querySelector(".stage");
   const stack = document.querySelector(".stack");
   const touch = matchMedia("(hover: none)");
@@ -179,6 +179,37 @@
     }
   }
 
+  // ---------- The front card leans towards the mouse, its logo floats a little above it; pressing pushes it in ----------
+  const tilt = (() => {
+    if (reduced) return () => {};
+    const st = cards.map(() => ({ x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, still: true }));
+    let mouse = null, down = null;
+    addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => { mouse = null; });
+    stack.addEventListener("pointerdown", (e) => { down = e.target.closest(".card"); });
+    ["pointerup", "pointercancel"].forEach((n) => addEventListener(n, () => { down = null; }));
+    return (dt) => {
+      cards.forEach((el, c) => {
+        const m = st[c];
+        let x = 0, y = 0;
+        if (mouse && !pop.on && !list.on && el._v >= 0 && el._v < 0.5) {
+          const r = el.getBoundingClientRect(), nx = (mouse.x - r.left) / r.width * 2 - 1, ny = (mouse.y - r.top) / r.height * 2 - 1;
+          if (Math.abs(nx) <= 1 && Math.abs(ny) <= 1) { x = nx; y = ny; }
+        }
+        const s = down === el && !pop.on ? 1 : 0;
+        if (!x && !y && !s && m.still) return;
+        for (const [k, goal] of [["x", x], ["y", y], ["s", s]]) { // a soft spring
+          m["v" + k] += ((goal - m[k]) * 170 - m["v" + k] * 17) * dt;
+          m[k] += m["v" + k] * dt;
+        }
+        m.still = !x && !y && !s && ["x", "y", "s", "vx", "vy", "vs"].every((k) => Math.abs(m[k]) < 0.002);
+        const lift = el.firstChild, img = lift.querySelector("img");
+        lift.style.transform = m.still ? "" : `perspective(1100px) rotateX(${(-m.y * 7).toFixed(3)}deg) rotateY(${(m.x * 7).toFixed(3)}deg) scale(${(1 - m.s * 0.03).toFixed(4)})`;
+        if (img) img.style.transform = m.still ? "" : `translate(${(m.x * 9).toFixed(2)}px, ${(m.y * 7).toFixed(2)}px)`;
+      });
+    };
+  })();
+
   // ---------- List view (motion from the reference: looping list, 0.5s glide per scroll, 97% while moving) ----------
   const list = (() => {
     const box = document.querySelector(".names"), zoom = box.querySelector(".names-zoom"), track = box.querySelector(".names-track");
@@ -341,7 +372,7 @@
       if (wm.list !== list.on) { wm.list = list.on; wm.pPrev = pos; } // switching views is not a scroll
       wordmarkTick(dt, pos);
     }
-    if (dealt) render(base);
+    if (dealt) { render(base); tilt(dt); }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -419,7 +450,7 @@
     const box = document.querySelector(".pop"), hero = box.querySelector(".pop-hero"), skin = box.querySelector(".pop-skin"), icon = box.querySelector(".pop-icon");
     const name = box.querySelector("h2"), go = box.querySelector(".pop-go"), close = box.querySelector(".pop-close");
     const rest = [".header", ".stage", ".names", ".toggle"].map((s) => document.querySelector(s));
-    const PLACE = { ios: ["iPhone", "App Store"], mac: ["Mac", "App Store"], windows: ["Windows", "Download"], web: ["Web", "Open in browser"] };
+    const PLACE = { ios: ["iPhone", "Available in App Store"], mac: ["Mac", "Available in App Store"], windows: ["Windows", "Download"], web: ["Web", "Open in browser"] };
     const GROW = { duration: 700, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" };
     const OUT = '<svg width="14" height="14"><use href="#i-out"/></svg>';
     let now = null, card = null, from = null, busy = false;
@@ -451,6 +482,7 @@
       icon.innerHTML = p.icon ? `<img src="${p.icon}" alt="">` : `<b style="color:${tone(p)}">${p.name[0]}</b>`;
       name.textContent = p.name;
       name.style.setProperty("--len", p.name.length);
+      if (!reduced) split(name); // its letters come into focus one by one
       go.replaceChildren(...Object.keys(p.links).map(tile));
       const s = start();
       box.classList.add("open"); box.setAttribute("aria-hidden", "false"); body.classList.add("pop-open");
@@ -532,6 +564,8 @@
     const v = o.dataset.view === "list";
     if (v && !listReady) { // the mouse label says "Coming soon" for a moment
       listOpt.classList.add("say");
+      // the white side starts towards List, then springs back: not yet
+      if (!reduced) listOpt.parentNode.animate([{ transform: "none" }, { transform: "translateX(20px)", offset: 0.28 }, { transform: "translateX(-3px)", offset: 0.6 }, { transform: "translateX(1px)", offset: 0.8 }, { transform: "none" }], { duration: 560, easing: "ease-out", pseudoElement: "::before" });
       clearTimeout(soonTimer);
       soonTimer = setTimeout(() => listOpt.classList.remove("say"), 1800);
       return;
