@@ -63,11 +63,11 @@ window.TLAB = (() => {
     // What is under the pointer. Also checked while the mouse rests, because the cards and names move by themselves.
     function look(now) {
       const hit = document.elementFromPoint(at.x, at.y);
-      const target = hit && hit.closest("a, button, .card, .name, .work"), item = target && target.closest(".card, .name, .work");
-      const named = !!item && now >= quietUntil && !body.classList.contains("dragging");
+      const target = hit && hit.closest("a, button, .card, .name"), item = target && target.closest(".card, .name");
+      const named = !!item && now >= quietUntil;
       if (named) tip.textContent = item.getAttribute("aria-label") || item.textContent;
       el.classList.toggle("over", !!target);
-      el.classList.toggle("light", !!target && target.matches(".filter, .menu-close, .view-close, .pop-close"));
+      el.classList.toggle("light", !!target && target.matches(".filter, .menu-close, .pop-close"));
       el.classList.toggle("tip", named);
       el.classList.toggle("left", at.x > innerWidth - 260);
     }
