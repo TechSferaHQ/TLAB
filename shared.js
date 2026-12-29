@@ -1,4 +1,4 @@
-// Used by every page: logo blur, mouse follower, nav and phone menu.
+// Used by every page: logo blur, mouse follower, and nav.
 window.TLAB = (() => {
   const body = document.body;
   const logo = document.querySelector(".logo");
@@ -67,7 +67,7 @@ window.TLAB = (() => {
       const named = !!item && now >= quietUntil && !body.classList.contains("dragging");
       if (named) tip.textContent = item.getAttribute("aria-label") || item.textContent;
       el.classList.toggle("over", !!target);
-      el.classList.toggle("light", !!target && target.matches(".filter, .menu-close, .view-close, .pop-close"));
+      el.classList.toggle("light", !!target && target.matches('.opt[aria-pressed="true"], .view-close, .pop-close'));
       el.classList.toggle("tip", named);
       el.classList.toggle("left", at.x > innerWidth - 260);
     }
@@ -97,18 +97,6 @@ window.TLAB = (() => {
       a.setAttribute("aria-current", "page");
     });
   });
-
-  // ---------- Phone menu: the round button opens the nav as a full page ----------
-  const burger = document.querySelector(".burger");
-  function setNav(open) {
-    body.classList.toggle("nav-open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  }
-  burger.addEventListener("click", () => setNav(!body.classList.contains("nav-open")));
-  document.querySelector(".nav").addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
-  phone.addEventListener("change", () => setNav(false));
 
   return { body, logo, reduced, phone, clamp, mod, smooth, goo, wm, wordmarkTick, cursorTick };
 })();

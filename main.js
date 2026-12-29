@@ -2,7 +2,6 @@
   const { body, logo, reduced, phone, clamp, mod, goo, wm, wordmarkTick, cursorTick } = window.TLAB; // shared.js
   const stage = document.querySelector(".stage");
   const stack = document.querySelector(".stack");
-  const countEl = document.querySelector(".filter .count");
   const touch = matchMedia("(hover: none)");
 
   // ---------- Products (edit this list to add more) ----------
@@ -16,7 +15,6 @@
     { name: "Swatchly", color: "#D9D9D9", line: LINE, links: { mac: "", ios: "", windows: "", web: "" } },
   ];
   const listOrder = [1, 0, 2, 3]; // order of the names in the List view (Figma: Droplet, Stashbar, Unscroll, Swatchly)
-  // The button starts with the count from Figma frame 15 (07); picking a menu row shows that row's count.
 
   // ---------- Helpers ----------
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -369,15 +367,6 @@
     if (!dealt || pop.on) return;
     if (e.key === "Enter" && e.target === stack) { e.preventDefault(); userInput(); pop.open(mod(want, N) % products.length); return; }
     if (e.key === "Enter" && list.on && e.target.closest(".name")) { e.preventDefault(); pop.open(e.target.closest(".name")._p); return; }
-    // Inside the apps menu, arrows move between rows and space/enter press buttons as usual.
-    if (e.target instanceof Element && e.target.closest(".menu, .filter")) {
-      const rs = [...document.querySelectorAll(".menu .row")], i = rs.indexOf(document.activeElement);
-      if (i >= 0 && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-        e.preventDefault();
-        rs[(i + (e.key === "ArrowDown" ? 1 : rs.length - 1)) % rs.length].focus();
-      }
-      return;
-    }
     if (e.key === " " && e.target instanceof Element && e.target.closest("button")) return;
     if (list.on) {
       const d = e.key === "ArrowDown" || e.key === " " ? 1 : e.key === "ArrowUp" ? -1 : 0;
@@ -403,7 +392,7 @@
   function fit() {
     let u, top, depth = 370; // depth: how far the back card sits above the front one
     if (phone.matches) {
-      const room = document.querySelector(".filter").offsetTop - 20 - 100; // from under the logo to above the bottom bar
+      const room = document.querySelector(".nav").offsetTop - 20 - 100; // from under the logo to above the nav
       u = Math.min((innerWidth - 32) / 559, room / (370 + CARD_H), 1);
       depth = Math.min(620, room / u - CARD_H);
       top = 100 + (room - (depth + CARD_H) * u) / 2;
@@ -420,37 +409,10 @@
   addEventListener("resize", fit);
   fit();
 
-  // ---------- Apps menu: pops up out of the button, closes the same way ----------
-  const pill = document.querySelector(".filter");
-  const pillLabel = pill.querySelector(".lbl .t");
-  const menu = document.getElementById("apps-menu");
-  const rows = [...menu.querySelectorAll(".row")];
-  function setMenu(open) {
-    if (menu.classList.contains("open") === open) return;
-    menu.classList.toggle("open", open);
-    menu.setAttribute("aria-hidden", String(!open));
-    pill.setAttribute("aria-expanded", String(open));
-    if (open) (menu.querySelector(".row.on") || rows[0]).focus({ preventScroll: true });
-  }
-  pill.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-  menu.querySelector(".menu-close").addEventListener("click", () => { setMenu(false); pill.focus({ preventScroll: true }); });
-  rows.forEach((r) => r.addEventListener("click", () => {
-    rows.forEach((o) => { o.classList.toggle("on", o === r); o.setAttribute("aria-checked", String(o === r)); });
-    pillLabel.textContent = r.dataset.label.toUpperCase();
-    countEl.textContent = r.querySelector(".n").textContent;
-    setTimeout(() => { setMenu(false); pill.focus({ preventScroll: true }); }, 160); // let the pick register, then close
-  }));
-  addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); pill.focus({ preventScroll: true }); }
-  });
-  addEventListener("pointerdown", (e) => {
-    if (menu.classList.contains("open") && !menu.contains(e.target) && !pill.contains(e.target)) setMenu(false);
-  });
-
   // ---------- Product pop-up: one-liner, store links and a link to share ----------
   const pop = (() => {
     const box = document.querySelector(".pop"), art = box.querySelector(".pop-art"), get = box.querySelector(".pop-get"), share = box.querySelector(".pop-share");
-    const url = box.querySelector(".pop-url"), said = share.querySelector(".said"), rest = [".header", ".stage", ".names", ".filter"].map((s) => document.querySelector(s));
+    const url = box.querySelector(".pop-url"), said = share.querySelector(".said"), rest = [".header", ".stage", ".names"].map((s) => document.querySelector(s));
     const LABEL = { mac: "Mac App Store", ios: "App Store", windows: "Windows", web: "Website" };
     const ua = navigator.userAgent, device = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "web";
     const canShare = touch.matches && !!navigator.share;

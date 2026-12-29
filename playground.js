@@ -45,8 +45,8 @@
   const lines = document.querySelector(".grid").children;
   function sizes() {
     const a = lines[0].getBoundingClientRect(), gap = lines[1].getBoundingClientRect().left - a.right, col = a.width;
-    const mix = phone.matches ? ["w3", "t2", "w3", "t2"] : innerWidth <= 1024 ? ["w5", "t4", "w6", "t3", "w5"] : ["w4", "t3", "w5", "t2", "w4"];
-    return { mix, wide: (span) => span * col + (span - 1) * gap, gap, col: col + gap, left: a.left, row: phone.matches ? 180 : innerWidth <= 1024 ? 260 : (3 * col + 2 * gap), band: phone.matches ? 44 : 60 };
+    const mix = phone.matches ? ["w2", "t1.5", "w2.4", "t1.3"] : innerWidth <= 1024 ? ["w3.5", "t2.5", "w3", "t2"] : ["w3", "t2", "w2.3", "t1.6", "w2.6"];
+    return { mix, wide: (span) => span * col + (span - 1) * gap, gap, col: col + gap, left: a.left, row: phone.matches ? 140 : innerWidth <= 1024 ? 190 : 2 * col + gap, band: phone.matches ? 44 : 60 };
   }
 
   // Every tile has the shape of its own piece, so nothing is cut off.
@@ -57,9 +57,9 @@
       const group = { w: [], t: [] }, next = { w: 0, t: 0 }, cols = [];
       pieces.forEach((p, i) => group[p.shape >= 1 ? "w" : "t"].push(i));
       let loopX = 0;
-      const need = innerWidth + Math.max(...size.mix.map((m) => size.wide(+m[1]))) + 2 * gap;
+      const need = innerWidth + Math.max(...size.mix.map((m) => size.wide(+m.slice(1)))) + 2 * gap;
       while (loopX < need || cols.length % size.mix.length) {
-        const m = size.mix[cols.length % size.mix.length], w = size.wide(+m[1]), g = group[m[0]].length ? m[0] : m[0] === "w" ? "t" : "w";
+        const m = size.mix[cols.length % size.mix.length], w = size.wide(+m.slice(1)), g = group[m[0]].length ? m[0] : m[0] === "w" ? "t" : "w";
         cols.push({ g, w, x: loopX }); loopX += w + gap;
       }
       cols.forEach((c, k) => {
