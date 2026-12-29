@@ -237,24 +237,24 @@ a { color: inherit; text-decoration: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(34px) scale(0.97); } }
 @keyframes land { from { opacity: 0; transform: scale(0.7); } }
 
-.pop-who { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px 24px; border-radius: 2px; background: #fff; }
+.pop-who { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px 24px; border-radius: calc(var(--r) - 2px); background: #fff; }
 .pop h2 { font-size: min(60px, 100cqw / (0.63 * var(--len, 8))); font-weight: 600; line-height: 1; letter-spacing: -0.055em; text-transform: uppercase; white-space: nowrap; }
 .pop-who p { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 500; line-height: 20px; color: #6b6b6b; }
 .pop-who svg { display: block; width: auto; height: 18px; }
 
 .pop-go { display: grid; gap: 8px; }
-.go { position: relative; isolation: isolate; display: flex; align-items: center; gap: 16px; height: 92px; padding: 0 17px 0 26px; border-radius: 2px; background: var(--ink); color: var(--light); overflow: hidden; }
+.go { position: relative; isolation: isolate; display: flex; align-items: center; gap: 16px; height: 92px; padding: 0 17px 0 26px; border-radius: calc(var(--r) - 2px); background: var(--ink); color: var(--light); overflow: hidden; }
 .go-on { flex: none; width: 26px; height: 26px; }
 .go-t { flex: 1; min-width: 0; display: grid; gap: 5px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; }
 .go-t b { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
 .go-t span { opacity: 0.66; transition: opacity 0.3s ease; }
 /* Hover: the same move as Book a call. Orange slides out from behind the white circle. */
 .go::before { content: ""; position: absolute; z-index: -1; inset: 19px 19px 19px calc(100% - 73px); border-radius: 46px; background: var(--accent); transition: inset 0.55s var(--ease-out), border-radius 0.55s var(--ease-out); }
-.go:focus-visible::before { inset: 0; border-radius: 2px; }
+.go:focus-visible::before { inset: 0; border-radius: calc(var(--r) - 2px); }
 .go:focus-visible .go-t span { opacity: 1; }
 .go:focus-visible .out svg { transform: translate(40px, -40px); }
 .go:focus-visible .out svg + svg { transform: none; }
-@media (hover: hover) { .go:not(.soon):hover::before { inset: 0; border-radius: 2px; } .go:not(.soon):hover .go-t span { opacity: 1; } .go:hover .out svg { transform: translate(40px, -40px); } .go:hover .out svg + svg { transform: none; } }
+@media (hover: hover) { .go:not(.soon):hover::before { inset: 0; border-radius: calc(var(--r) - 2px); } .go:not(.soon):hover .go-t span { opacity: 1; } .go:hover .out svg { transform: translate(40px, -40px); } .go:hover .out svg + svg { transform: none; } }
 .go.soon { background: #fff; color: var(--ink); }
 .go.soon::before { display: none; }
 .go.soon .out { background: var(--bg); }
