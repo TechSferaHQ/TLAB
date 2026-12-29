@@ -67,6 +67,29 @@
   </ul>
 </div>
 
+<!-- Product pop-up (filled in by main.js): the product's card with a notch for the close button, one-liner, links, link to share. Icons: Hugeicons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mac" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z"/><path d="M7 8V10M17 8V10M7 16.5C10.5 18.5 13.5 18.5 17 16.5"/><path d="M12.9896 2.5C12.1238 3.78525 10.5163 7.71349 10.0737 11.5798C9.98097 12.3899 9.9346 12.795 10.1905 13.1176C10.2151 13.1486 10.2474 13.1843 10.2757 13.212C10.5708 13.5 11.0149 13.5 11.9031 13.5C12.3889 13.5 12.6317 13.5 12.7766 13.6314C12.7923 13.6457 12.8051 13.6588 12.819 13.6748C12.9468 13.8225 12.9383 14.072 12.9212 14.5709C12.8685 16.1156 12.9401 19.0524 14 21.5"/></symbol>
+  <symbol id="i-ios" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z"/><path d="M11 7L12 8.66667M17 17L13.4 11M13 7L7 17M6.5 14H12.5M17.5 14L15.5 14"/></symbol>
+  <symbol id="i-windows" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 3H11C7.22876 3 5.34315 3 4.17157 4.17157C3 5.34315 3 7.22876 3 11V13C3 16.7712 3 18.6569 4.17157 19.8284C5.34315 21 7.22876 21 11 21H13C16.7712 21 18.6569 21 19.8284 19.8284C21 18.6569 21 16.7712 21 13V11C21 7.22876 21 5.34315 19.8284 4.17157C18.6569 3 16.7712 3 13 3Z"/><path d="M12 3V21M3 12H21"/></symbol>
+  <symbol id="i-web" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12ZM21 15H3M21 9H3"/></symbol>
+  <symbol id="i-go" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></symbol>
+</svg>
+<div class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title" aria-hidden="true">
+  <div class="pop-box">
+    <button class="pop-close" type="button" aria-label="Close"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M24 8L8 24M8 8L24 24" stroke="#FAFAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="pop-panel">
+      <div class="pop-art"></div>
+      <div class="pop-body">
+        <h2 id="pop-title"></h2>
+        <p class="pop-line"></p>
+        <div class="pop-get"></div>
+        <button class="pop-share" type="button"><span class="pop-url"></span><span class="said" aria-live="polite"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Mouse follower: the orange star trails the pointer, opens into a ring on links and buttons, and names the product card -->
 <div class="cursor" aria-hidden="true"><span class="cursor-star"></span><span class="cursor-ring"></span><span class="cursor-swing"><span class="cursor-tip"><span class="t"></span></span></span></div>
 

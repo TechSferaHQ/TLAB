@@ -67,7 +67,7 @@ window.TLAB = (() => {
       const named = !!item && now >= quietUntil && !body.classList.contains("dragging");
       if (named) tip.textContent = item.getAttribute("aria-label") || item.textContent;
       el.classList.toggle("over", !!target);
-      el.classList.toggle("light", !!target && target.matches(".filter, .menu-close, .view-close"));
+      el.classList.toggle("light", !!target && target.matches(".filter, .menu-close, .view-close, .pop-close"));
       el.classList.toggle("tip", named);
       el.classList.toggle("left", at.x > innerWidth - 260);
     }
