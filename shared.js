@@ -116,7 +116,7 @@ window.TLAB = (() => {
   // Cut a word into letters (.ro, --k is the number). Each letter keeps the exact place it had, so the kerning does not change.
   function split(el) {
     const text = el.textContent, node = el.firstChild, size = parseFloat(getComputedStyle(el).fontSize), r = document.createRange();
-    const left = (n, i) => { r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect().left; };
+    const left = (n, i) => { r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect().left - el.getBoundingClientRect().left; }; // from the start of the word: the button moves as it changes width
     const zoom = el.offsetWidth / el.getBoundingClientRect().width || 1; // the word may sit in something scaled
     const want = [...text].map((_, i) => left(node, i));
     el.innerHTML = `<span class="sr"></span><span class="ros" aria-hidden="true"></span>`;
