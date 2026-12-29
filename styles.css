@@ -337,9 +337,9 @@ body:has(.later.say) .cursor-tip { box-shadow: 0 0 0 5px var(--bg); } /* keeps t
 
 /* About: the figure of square pixels stands in the middle (drawn in about.js, on a canvas over the whole page);
    the tagline runs diagonally past it, the first half at the top left and the second half at the bottom right */
-.about { --text: min(max(2.65vw, min(3vw, 34px)), 5.6vh, 56px); display: grid; height: calc(100 * var(--svh)); min-height: 560px; padding: 168px var(--edge) 40px !important; }
+.about { --text: min(max(2.85vw, min(3vw, 34px)), 6vh, 60px); display: grid; height: calc(100 * var(--svh)); min-height: 560px; padding: 168px var(--edge) 40px !important; }
 .pixels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.figure { position: absolute; left: 50%; top: calc(50% + 40px); transform: translate(-50%, -50%); width: min(34vw, 100vh - 210px, 100vw - 2 * var(--edge) - 21 * var(--text) - 48px); }
+.figure { position: absolute; left: 50%; top: calc(50% + 40px); transform: translate(-50%, -50%); width: min(34vw, 100vh - 210px, (100vw - 2 * var(--edge) - 21 * var(--text) - 56px) * 1.18); }
 .figure::before { content: ""; display: block; padding-top: 100%; } /* square on every browser */
 /* The text starts level with the first row of squares and ends level with the last (--from and --tall come from about.js) */
 .about h1 { position: absolute; left: var(--edge); right: var(--edge); top: var(--from, 168px); height: var(--tall, 60vh); display: flex; flex-direction: column; justify-content: space-between; font-size: var(--text); font-weight: 600; line-height: 1.2; letter-spacing: -0.045em; text-transform: uppercase; }
@@ -365,8 +365,8 @@ body:has(.later.say) .cursor-tip { box-shadow: 0 0 0 5px var(--bg); } /* keeps t
 .about .ltr svg { display: inline-block; height: auto; vertical-align: baseline; }
 
 /* Contact: the word stands on water, the surface is at --floor */
-/* Book a call (Figma 52:1443): 201 x 61, a white 57px square with the arrow, 2px from the edge */
-.call { position: absolute; right: 0; top: 0; width: 201px; height: 61px; padding: 0 2px 0 24px; background: var(--ink); color: var(--light); display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500; white-space: nowrap; }
+/* Build a product (the booking button, Figma 52:1443): 61px high, as wide as its words, a white 57px square with the arrow, 2px from the edge */
+.call { position: absolute; right: 0; top: 0; width: max-content; gap: 24px; height: 61px; padding: 0 2px 0 24px; background: var(--ink); color: var(--light); display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .out { flex: none; width: 57px; height: 57px; background: #fff; color: var(--ink); display: grid; place-items: center; overflow: hidden; }
 /* Hover: the arrow leaves through the top right and a second one follows from the bottom left */
 .out svg { grid-area: 1 / 1; transition: transform 0.5s var(--ease-out); }
