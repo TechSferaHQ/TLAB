@@ -419,7 +419,7 @@
     const box = document.querySelector(".pop"), hero = box.querySelector(".pop-hero"), skin = box.querySelector(".pop-skin"), icon = box.querySelector(".pop-icon");
     const name = box.querySelector("h2"), go = box.querySelector(".pop-go"), close = box.querySelector(".pop-close");
     const rest = [".header", ".stage", ".names", ".toggle"].map((s) => document.querySelector(s));
-    const PLACE = { ios: ["iPhone", "Download from App Store"], mac: ["Mac", "Download from App Store"], windows: ["Windows", "Download"], web: ["Web", "Open in browser"] };
+    const PLACE = { ios: ["iPhone", "App Store"], mac: ["Mac", "App Store"], windows: ["Windows", "Download"], web: ["Web", "Open in browser"] };
     const GROW = { duration: 700, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" };
     const OUT = '<svg width="14" height="14"><use href="#i-out"/></svg>';
     let now = null, card = null, from = null, busy = false;

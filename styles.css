@@ -237,18 +237,18 @@ a { color: inherit; text-decoration: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(34px) scale(0.97); } }
 @keyframes land { from { opacity: 0; transform: scale(0.7); } }
 
-.pop-who { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px 24px; background: #fff; }
-.pop h2 { font-size: min(60px, 100cqw / (0.63 * var(--len, 8))); font-weight: 600; line-height: 1; letter-spacing: -0.055em; text-transform: uppercase; white-space: nowrap; }
+.pop-who { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; background: #fff; }
+.pop h2 { font-size: min(60px, 100cqw / (0.63 * var(--len, 8))); font-weight: 600; line-height: 1; letter-spacing: -0.055em; text-transform: uppercase; white-space: nowrap; margin-left: -0.05em; }
 .pop-who p { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 500; line-height: 20px; color: #6b6b6b; }
 .pop-who svg { display: block; width: auto; height: 18px; }
 
 .pop-go { display: grid; gap: 8px; }
 /* --h is the tile height. The arrow square fills it with a 2px gap, like on Book a call. */
-.go { --h: 92px; position: relative; isolation: isolate; display: flex; align-items: center; gap: 16px; height: var(--h); padding: 0 2px 0 26px; background: var(--ink); color: var(--light); overflow: hidden; }
+.go { --h: 92px; position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; height: var(--h); padding: 0 2px 0 16px; background: var(--ink); color: var(--light); overflow: hidden; }
 .go .out { width: calc(var(--h) - 4px); height: calc(var(--h) - 4px); }
 .go .out svg + svg { transform: translate(-60px, 60px); }
 .go-on { flex: none; width: 26px; height: 26px; }
-.go-t { flex: 1; min-width: 0; display: grid; gap: 5px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.go-t { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
 .go-t b { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
 .go-t span { opacity: 0.66; transition: opacity 0.3s ease; }
 /* Hover: the same move as Book a call. Orange slides out from behind the white square. */
@@ -457,11 +457,11 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .pop-panel { width: 420px; height: auto; grid-template: auto auto auto / minmax(0, 1fr); }
   .pop-hero { grid-row: auto; height: clamp(120px, 100svh - 390px, 310px); }
   .pop-icon { --icon: clamp(84px, 24svh - 36px, 160px); }
-  .pop-who { flex-direction: row-reverse; align-items: center; padding: 22px 20px; }
+  .pop-who { flex-direction: row-reverse; align-items: center; padding: 22px 16px; }
   .pop h2 { font-size: min(38px, 62cqw / (0.63 * var(--len, 8))); }
   .pop-who p { font-size: 15px; }
   .pop-who svg { height: 16px; }
-  .go { --h: 78px; padding: 0 2px 0 20px; }
+  .go { --h: 78px; padding: 0 2px 0 14px; }
   .soon-name { font-size: calc(74px * var(--u, 1)); }
   .pop-close { bottom: var(--bar-bottom); width: 164px; height: 52px; }
   .pop.open .pop-close { width: 52px; }
@@ -495,7 +495,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .pop-panel { width: 660px; height: calc(100svh - 122px); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.25fr); }
   .pop-hero { grid-row: 1 / 3; height: auto; }
   .pop-icon { --icon: 120px; }
-  .pop-who { padding: 0 20px; }
+  .pop-who { padding: 0 16px; }
   .go { --h: 74px; }
 }
 /* Contact on a phone held sideways: the logo in one row again */
@@ -504,7 +504,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .word-lab { width: calc(var(--w) * 0.266); }
   .word { --w: min(100vw - 2 * var(--edge) - 40px, 1000px); flex-direction: row; align-items: flex-end; gap: 0; }
 }
-@media (max-width: 350px) { .go { gap: 11px; padding-left: 16px; } .go .out { width: 58px; } .go::before { left: calc(100% - 58px); } .go-t { font-size: 13px; } .notes { left: 26px; right: 26px; font-size: 10px; white-space: nowrap; } }
+@media (max-width: 350px) { .go { gap: 11px; } .go .out { width: 58px; } .go::before { left: calc(100% - 58px); } .notes { left: 26px; right: 26px; font-size: 10px; white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
