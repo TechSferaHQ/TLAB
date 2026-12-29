@@ -5,151 +5,34 @@
   // A real one looks like this (shape = width / height, a vertical short is 9 / 16):
   //   { title: "Name", by: "@theirname", link: "https://x.com/theirname/status/…", kind: "motion", shape: 9 / 16, image: "shorts/name.webp", video: "shorts/name.mp4" }
   // Opened, it shows "by" (the creator's username on X, Dribbble…, opening the original post) with the category under it.
-  // Everything below is a sample drawn in code (see "Sample art"), to be replaced.
-  const kinds = [["motion", "Motion"], ["interface", "Interface"], ["branding", "Branding"], ["illustration", "Illustration"]];
-  const K = "#141414", O = "#f84620", Y = "#e4f222", G = "#838383", D = "#d9d9d9", W = "#fafafa";
-  const V = 9 / 16;
+  const kinds = [["design", "Design"], ["motion", "Motion"], ["interface", "Interface"], ["branding", "Branding"], ["illustration", "Illustration"]];
   const pieces = [
-    { title: "Orbit", kind: "motion", shape: V, art: ["orbit", K, O, W] },
-    { title: "Toggles", kind: "interface", shape: 4 / 3, art: ["toggles", D, K, O] },
-    { title: "Sparkle", kind: "branding", shape: 1, art: ["spark", O, W] },
-    { title: "Hills", kind: "illustration", shape: V, art: ["hills", Y, K, G] },
-    { title: "Ripple", kind: "motion", shape: V, art: ["ripple", Y, K] },
-    { title: "Player", kind: "interface", shape: V, art: ["player", K, Y, G] },
-    { title: "Quarters", kind: "branding", shape: 4 / 3, art: ["quarters", W, K, O, Y] },
-    { title: "Halftone", kind: "illustration", shape: 1, art: ["halftone", D, K] },
-    { title: "Equalizer", kind: "motion", shape: V, art: ["bars", O, K] },
-    { title: "Stack", kind: "interface", shape: V, art: ["stack", W, [K, Y, G, O]] },
-    { title: "Stripes", kind: "branding", shape: 1, art: ["stripes", K, W] },
-    { title: "Sunset", kind: "illustration", shape: V, art: ["sun", K, O, G] },
-    { title: "Checker", kind: "motion", shape: 1, art: ["checker", W, K, O] },
-    { title: "Sliders", kind: "interface", shape: 4 / 3, art: ["sliders", Y, K] },
-    { title: "Constellation", kind: "branding", shape: V, art: ["sparks", K, Y] },
-    { title: "Night hills", kind: "illustration", shape: 4 / 3, art: ["hills", K, G, D] },
-    { title: "Slow orbit", kind: "motion", shape: 4 / 3, art: ["orbit", W, K, O] },
-    { title: "Dark toggles", kind: "interface", shape: V, art: ["toggles", K, G, Y] },
-    { title: "Quarters, orange", kind: "branding", shape: 1, art: ["quarters", O, W, K, D] },
-    { title: "Dots", kind: "illustration", shape: V, art: ["halftone", O, W] },
-    { title: "Waves", kind: "motion", shape: V, art: ["waves", D, K] },
-    { title: "Soft player", kind: "interface", shape: 1, art: ["player", D, K, G] },
-    { title: "Sparkle, lime", kind: "branding", shape: V, art: ["spark", Y, K] },
-    { title: "Morning", kind: "illustration", shape: 4 / 3, art: ["sun", D, Y, K] },
+    { title: "Tilemoor", by: "@uixhassan", link: "https://x.com/uixhassan/status/2137575128129061244", kind: "design", shape: 1147 / 2048, image: "shorts/tilemoor-1.webp" },
+    { title: "Widgets", by: "@tobiadonadon_", link: "https://x.com/tobiadonadon_/status/2137217882626941213", kind: "motion", shape: 1600 / 1200, image: "shorts/widgets.webp", video: "shorts/widgets.mp4" },
+    { title: "Bento grid", by: "@marcelkargul", link: "https://x.com/marcelkargul/status/2137693173061464281", kind: "design", shape: 2047 / 1692, image: "shorts/bento-1.webp" },
+    { title: "Deep tech", by: "@piyushsphere", link: "https://x.com/piyushsphere/status/2137182979013394763", kind: "design", shape: 1638 / 2048, image: "shorts/deeptech-2.webp" },
+    { title: "Calm dashboard", by: "@design_josim", link: "https://x.com/design_josim/status/2137223891840024665", kind: "motion", shape: 1080 / 1350, image: "shorts/dashboard.webp", video: "shorts/dashboard.mp4" },
+    { title: "Footer", by: "@hussain_mu20778", link: "https://x.com/hussain_mu20778/status/2137461446015582598", kind: "design", shape: 2048 / 1372, image: "shorts/footer.webp" },
+    { title: "Dashboard, before and after", by: "@stopslopai", link: "https://x.com/stopslopai/status/2137500366803714526", kind: "motion", shape: 1546 / 1546, image: "shorts/unslop.webp", video: "shorts/unslop.mp4" },
+    { title: "Tilemoor", by: "@uixhassan", link: "https://x.com/uixhassan/status/2137575128129061244", kind: "design", shape: 1330 / 2048, image: "shorts/tilemoor-2.webp" },
+    { title: "Deep tech", by: "@piyushsphere", link: "https://x.com/piyushsphere/status/2137182979013394763", kind: "design", shape: 2048 / 1152, image: "shorts/deeptech-1.webp" },
+    { title: "Bento grid", by: "@marcelkargul", link: "https://x.com/marcelkargul/status/2137693173061464281", kind: "design", shape: 2047 / 1692, image: "shorts/bento-2.webp" },
+    { title: "Workflow builder", by: "@pankajstwt", link: "https://x.com/pankajstwt/status/2137803127655170164", kind: "motion", shape: 1600 / 1200, image: "shorts/workflow.webp", video: "shorts/workflow.mp4" },
+    { title: "Deep tech", by: "@piyushsphere", link: "https://x.com/piyushsphere/status/2137182979013394763", kind: "design", shape: 2047 / 1989, image: "shorts/deeptech-3.webp" },
+    { title: "Brand system", by: "@marcelkargul", link: "https://x.com/marcelkargul/status/2108228444563665356", kind: "motion", shape: 1252 / 900, image: "shorts/brand-system.webp", video: "shorts/brand-system.mp4" },
+    { title: "Bento grid", by: "@marcelkargul", link: "https://x.com/marcelkargul/status/2137693173061464281", kind: "design", shape: 2047 / 1692, image: "shorts/bento-4.webp" },
+    { title: "Tilemoor", by: "@uixhassan", link: "https://x.com/uixhassan/status/2137575128129061244", kind: "design", shape: 1231 / 2048, image: "shorts/tilemoor-4.webp" },
+    { title: "Deep tech", by: "@piyushsphere", link: "https://x.com/piyushsphere/status/2137182979013394763", kind: "design", shape: 1638 / 2048, image: "shorts/deeptech-4.webp" },
+    { title: "Bento grid", by: "@marcelkargul", link: "https://x.com/marcelkargul/status/2137693173061464281", kind: "design", shape: 2047 / 1692, image: "shorts/bento-3.webp" },
+    { title: "Tilemoor", by: "@uixhassan", link: "https://x.com/uixhassan/status/2137575128129061244", kind: "design", shape: 1561 / 2047, image: "shorts/tilemoor-3.webp" },
   ];
 
-  // ---------- Sample art: every drawing takes the time in seconds, so it can play on hover ----------
-  const TAU = Math.PI * 2;
-  const dot = (c, x, y, r) => { c.beginPath(); c.arc(x, y, Math.max(0, r), 0, TAU); c.fill(); };
-  const pill = (c, x, y, w, h, r = h / 2) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
-  const star = (c, x, y, r, a = 0) => {
-    c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, -r);
-    for (let i = 1; i <= 4; i++) { const q = i * TAU / 4 - TAU / 4, m = q - TAU / 8; c.quadraticCurveTo(Math.cos(m) * r * 0.12, Math.sin(m) * r * 0.12, Math.cos(q) * r, Math.sin(q) * r); }
-    c.fill(); c.restore();
-  };
-  // c: canvas, w/h: size, m: the shorter side, t: seconds, then the colours
-  const art = {
-    orbit(c, w, h, m, t, a, b) {
-      c.strokeStyle = b; c.globalAlpha = 0.35; c.lineWidth = m * 0.004;
-      for (let i = 1; i < 5; i++) { c.beginPath(); c.arc(w / 2, h / 2, m * 0.1 * i, 0, TAU); c.stroke(); }
-      c.globalAlpha = 1; c.fillStyle = a; dot(c, w / 2, h / 2, m * 0.055);
-      for (let i = 1; i < 5; i++) { const q = i * 2.1 + t * (1.9 / i); c.fillStyle = i % 2 ? b : a; dot(c, w / 2 + Math.cos(q) * m * 0.1 * i, h / 2 + Math.sin(q) * m * 0.1 * i, m * (0.022 + i * 0.007)); }
-    },
-    ripple(c, w, h, m, t, a) {
-      c.strokeStyle = a;
-      for (let i = 0; i < 9; i++) { const p = ((i + t * 0.9) % 9) / 9; c.lineWidth = m * 0.045 * (1 - p); c.beginPath(); c.arc(w / 2, h / 2, p * m * 0.62, 0, TAU); c.stroke(); }
-    },
-    bars(c, w, h, m, t, a) {
-      c.fillStyle = a; const n = 9, s = m * 0.8 / n, x0 = w / 2 - m * 0.4;
-      for (let i = 0; i < n; i++) { const l = m * (0.16 + 0.44 * Math.abs(Math.sin(i * 0.9 + t * 2.6) * Math.cos(i * 0.37 - t))); pill(c, x0 + i * s + s * 0.18, h / 2 - l / 2, s * 0.64, l); }
-    },
-    checker(c, w, h, m, t, a, b) {
-      const n = 6, s = m / n;
-      for (let y = 0; y < Math.ceil(h / s); y++) for (let x = 0; x < Math.ceil(w / s); x++) {
-        if ((x + y) % 2) continue;
-        const k = Math.cos(t * 2 - (x + y) * 0.35); c.fillStyle = k < 0 ? b : a;
-        c.fillRect(x * s + s / 2 - Math.abs(k) * s / 2, y * s, Math.abs(k) * s, s);
-      }
-    },
-    waves(c, w, h, m, t, a) {
-      c.strokeStyle = a; c.lineWidth = m * 0.012;
-      for (let y = -1; y < h / (m * 0.06) + 1; y++) { c.beginPath(); for (let x = 0; x <= w; x += 6) { const v = y * m * 0.06 + Math.sin(x / m * 7 + y * 0.35 + t * 2) * m * 0.035 * Math.sin(y * 0.2 + t * 0.5); x ? c.lineTo(x, v) : c.moveTo(x, v); } c.stroke(); }
-    },
-    toggles(c, w, h, m, t, a, b) {
-      const th = m * 0.17, tw = th * 1.9;
-      for (let i = 0; i < 3; i++) {
-        const k = clamp(Math.sin(t * 2 + i * 1.7 + 1) * 3 + 0.5, 0, 1), x = w / 2 - tw / 2, y = h / 2 + (i - 1) * th * 1.4 - th / 2;
-        c.fillStyle = k > 0.5 ? b : a; pill(c, x, y, tw, th); c.fillStyle = W; dot(c, x + th / 2 + k * (tw - th), y + th / 2, th * 0.4);
-      }
-    },
-    player(c, w, h, m, t, a, b) {
-      const y = h / 2 - m * 0.08; c.fillStyle = b; dot(c, w / 2, y, m * 0.27);
-      c.save(); c.translate(w / 2, y); c.rotate(t * 1.2); c.fillStyle = a; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, m * 0.27, -0.5, 0.5); c.fill(); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, m * 0.27, 2.64, 3.64); c.fill(); c.restore();
-      c.fillStyle = W; dot(c, w / 2, y, m * 0.06);
-      c.fillStyle = b; pill(c, w / 2 - m * 0.3, y + m * 0.37, m * 0.6, m * 0.022); c.fillStyle = a; pill(c, w / 2 - m * 0.3, y + m * 0.37, m * 0.6 * ((0.4 + t * 0.12) % 1), m * 0.022);
-    },
-    stack(c, w, h, m, t, cols) {
-      for (let i = 4; i >= 0; i--) {
-        const p = i - (t * 0.6) % 1, q = Math.max(p, -1), s = m * (0.66 - q * 0.075), y = h / 2 + m * 0.12 - q * m * 0.11 + (q < 0 ? q * q * m * 0.9 : 0);
-        c.globalAlpha = clamp(4 - p, 0, 1); c.fillStyle = cols[(i + Math.floor(t * 0.6)) % 4]; pill(c, w / 2 - s / 2, y - s * 0.27, s, s * 0.54, m * 0.04);
-      }
-      c.globalAlpha = 1;
-    },
-    sliders(c, w, h, m, t, a) {
-      for (let i = 0; i < 4; i++) { const y = h / 2 + (i - 1.5) * m * 0.17, k = 0.5 + 0.42 * Math.sin(t * 1.3 + i * 1.9); c.fillStyle = a; c.globalAlpha = 0.18; pill(c, w / 2 - m * 0.42, y - m * 0.02, m * 0.84, m * 0.04); c.globalAlpha = 1; pill(c, w / 2 - m * 0.42, y - m * 0.02, m * 0.84 * k, m * 0.04); dot(c, w / 2 - m * 0.42 + m * 0.84 * k, y, m * 0.052); }
-    },
-    spark(c, w, h, m, t, a) { c.fillStyle = a; star(c, w / 2, h / 2, m * (0.36 + 0.03 * Math.sin(t * 3)), t * 0.7); },
-    sparks(c, w, h, m, t, a) {
-      const s = m / 5; c.fillStyle = a;
-      for (let y = 0; y < h / s; y++) for (let x = 0; x < 5 * Math.ceil(w / m); x++) star(c, (x + 0.5) * s, (y + 0.5) * s, s * (0.14 + 0.24 * (0.5 + 0.5 * Math.sin(x * 1.3 + y * 0.9 + t * 2.4))));
-    },
-    quarters(c, w, h, m, t, a, b, d) {
-      const s = m / 4, cols = [a, b, d];
-      for (let y = 0; y < Math.ceil(h / s); y++) for (let x = 0; x < Math.ceil(w / s); x++) {
-        const i = x * 7 + y * 5 + x * y * 3, q = Math.floor(t * 0.8 + (i % 5) / 5), f = (t * 0.8 + (i % 5) / 5) % 1, r = (i + q + (f > 0.6 ? smoothstep((f - 0.6) / 0.4) : 0)) * TAU / 4;
-        c.save(); c.translate((x + 0.5) * s, (y + 0.5) * s); c.rotate(r); c.fillStyle = cols[i % 3]; c.beginPath(); c.moveTo(-s / 2, -s / 2); c.arc(-s / 2, -s / 2, s, 0, TAU / 4); c.fill(); c.restore();
-      }
-    },
-    stripes(c, w, h, m, t, a) {
-      const s = m * 0.11; c.save(); c.translate(w / 2, h / 2); c.beginPath(); c.arc(0, 0, m * 0.36, 0, TAU); c.clip(); c.rotate(-0.6); c.fillStyle = a;
-      for (let i = -6; i < 7; i++) c.fillRect(-m, i * s + (t * s * 0.9) % s, m * 2, s * 0.5); c.restore();
-    },
-    halftone(c, w, h, m, t, a) {
-      const s = m / 16; c.fillStyle = a;
-      for (let y = 0; y < h / s; y++) for (let x = 0; x < w / s; x++) { const X = (x + 0.5) * s, y2 = (y + 0.5) * s, d = Math.hypot(X - w / 2 - Math.cos(t) * m * 0.16, y2 - h / 2 - Math.sin(t) * m * 0.16) / m; dot(c, X, y2, s * 0.52 * clamp(1.15 - d * 1.9, 0.08, 1)); }
-    },
-    hills(c, w, h, m, t, a, b) {
-      c.fillStyle = a; dot(c, w * 0.68, h * 0.3 + Math.sin(t) * m * 0.02, m * 0.12);
-      [b, a].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w; x += 6) c.lineTo(x, h * (0.56 + i * 0.16) + Math.sin(x / m * (3.4 - i) + i * 2 + t * (0.5 + i * 0.5)) * m * 0.09); c.lineTo(w, h); c.fill(); });
-    },
-    sun(c, w, h, m, t, a, b) {
-      c.fillStyle = a; dot(c, w / 2, h / 2, m * 0.32);
-      for (let i = 0; i < 6; i++) { const k = (i + (t * 0.5) % 1) / 6; c.fillStyle = b; c.fillRect(0, h / 2 + k * m * 0.34, w, m * 0.035 * k + 1); }
-    },
-  };
-  function smoothstep(x) { return x * x * (3 - 2 * x); }
-  function draw(cv, p, t) {
-    const c = cv.getContext("2d"), [fn, back, ...cols] = p.art;
-    c.fillStyle = back; c.fillRect(0, 0, cv.width, cv.height);
-    art[fn](c, cv.width, cv.height, Math.min(cv.width, cv.height), t + 0.6, ...cols);
-  }
-  function sheet(p, short) {
-    const cv = document.createElement("canvas");
-    cv.width = Math.round(p.shape >= 1 ? short * p.shape : short); cv.height = Math.round(p.shape >= 1 ? short : short / p.shape);
-    return cv;
-  }
-  pieces.forEach((p) => { if (p.art) { const cv = sheet(p, 480); draw(cv, p, 0); p.image = cv.toDataURL(); } });
-
-  // The moving version of a piece: its video, or its sample drawing playing. Returns the function that stops it.
-  const playing = new Set();
-  function play(p, into, short) {
-    if (reduced || !(p.video || p.art)) return () => {};
-    if (p.video) {
-      const v = Object.assign(document.createElement("video"), { src: p.video, muted: true, loop: true, playsInline: true, autoplay: true, poster: p.image });
-      into.appendChild(v);
-      return () => v.remove();
-    }
-    const cv = sheet(p, short), run = { cv, p, t: 0 };
-    draw(cv, p, 0); into.appendChild(cv); playing.add(run);
-    return () => { playing.delete(run); cv.remove(); };
+  // The video of a piece, silent and on repeat. Returns the function that stops it.
+  function play(p, into) {
+    if (reduced || !p.video) return () => {};
+    const v = Object.assign(document.createElement("video"), { src: p.video, muted: true, loop: true, playsInline: true, autoplay: true, poster: p.image });
+    into.appendChild(v);
+    return () => v.remove();
   }
   const still = (p) => { const i = new Image(); i.src = p.image; i.alt = ""; i.draggable = false; return i; };
 
@@ -158,58 +41,76 @@
   const at = { x: 0, y: 0, tx: 0, ty: 0 }; // where the wall is, and where it is heading
   let size, layout, cells = [], bands = [], sorted = false, hold = null, coast = null, dragged = false, travelled = 0, touched = 0;
 
-  // A tile covers whole grid columns: 3 of 12, 4 of 12 on tablets, 2 of 4 on phones
+  // Widths are counted in grid columns: wide pieces go in the wide columns, tall pieces in the narrow ones
   const lines = document.querySelector(".grid").children;
   function sizes() {
     const a = lines[0].getBoundingClientRect(), gap = lines[1].getBoundingClientRect().left - a.right, col = a.width;
-    const span = phone.matches ? 2 : innerWidth <= 1024 ? 4 : 3;
-    return { tile: span * col + (span - 1) * gap, gap, col: col + gap, left: a.left, band: phone.matches ? 44 : 60 };
+    const mix = phone.matches ? ["w3", "t2", "w3", "t2"] : innerWidth <= 1024 ? ["w5", "t4", "w6", "t3", "w5"] : ["w4", "t3", "w5", "t2", "w4"];
+    return { mix, wide: (span) => span * col + (span - 1) * gap, gap, col: col + gap, left: a.left, row: phone.matches ? 180 : innerWidth <= 1024 ? 260 : (3 * col + 2 * gap), band: phone.matches ? 44 : 60 };
   }
 
-  // Mix: one block of tiles that repeats. Sort: a row per kind, and every row repeats on its own.
+  // Every tile has the shape of its own piece, so nothing is cut off.
+  // Mix: columns of different widths, and every column repeats on its own. Sort: a row per kind, one height, and every row repeats on its own.
   function plan() {
-    const step = size.tile + size.gap, out = [], heads = [];
+    const { gap } = size, out = [], heads = [];
     if (!sorted) {
-      const cols = Math.max(Math.ceil(Math.sqrt(pieces.length)), Math.ceil((innerWidth + step) / step));
-      const rows = Math.max(Math.ceil(pieces.length / (cols - 1)), Math.ceil((innerHeight + step) / step));
-      for (let r = 0, n = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        if (c === (r * 2 + 3) % cols) continue; // one empty place in every row lets the grid show through
-        out.push({ p: n++ % pieces.length, x: c * step, y: r * step, loop: cols * step });
+      const group = { w: [], t: [] }, next = { w: 0, t: 0 }, cols = [];
+      pieces.forEach((p, i) => group[p.shape >= 1 ? "w" : "t"].push(i));
+      let loopX = 0;
+      const need = innerWidth + Math.max(...size.mix.map((m) => size.wide(+m[1]))) + 2 * gap;
+      while (loopX < need || cols.length % size.mix.length) {
+        const m = size.mix[cols.length % size.mix.length], w = size.wide(+m[1]), g = group[m[0]].length ? m[0] : m[0] === "w" ? "t" : "w";
+        cols.push({ g, w, x: loopX }); loopX += w + gap;
       }
-      return { cells: out, heads, loop: rows * step, step };
+      cols.forEach((c, k) => {
+        const g = group[c.g], least = Math.ceil(g.length / cols.filter((o) => o.g === c.g).length), mine = [];
+        let y = 0, tallest = 0;
+        while (mine.length < least || y < innerHeight + tallest + 2 * gap) {
+          const p = g[next[c.g]++ % g.length], h = c.w / pieces[p].shape;
+          mine.push({ p, x: c.x, y, w: c.w, h, loopX }); y += h + gap; tallest = Math.max(tallest, h);
+        }
+        const shift = [0, 0.55, 0.3, 0.8, 0.45][k % 5] * mine[0].h; // the columns start at different heights
+        mine.forEach((o) => out.push({ ...o, y: o.y - shift, loopY: y }));
+      });
+      return { cells: out, heads };
     }
-    const tall = step + size.band, groups = kinds.map(([k]) => pieces.flatMap((p, i) => p.kind === k ? [i] : [])), used = kinds.map((k, i) => i).filter((i) => groups[i].length);
+    const h = size.row, tall = h + gap + size.band, groups = kinds.map(([k]) => pieces.flatMap((p, i) => p.kind === k ? [i] : [])), used = kinds.map((k, i) => i).filter((i) => groups[i].length);
     const n = used.length * Math.ceil((innerHeight + tall) / (used.length * tall));
     for (let r = 0; r < n; r++) {
-      const k = used[r % used.length], g = groups[k], len = g.length * Math.ceil((innerWidth + step) / (g.length * step));
-      heads.push({ k, count: g.length, y: r * tall });
-      for (let i = 0; i < len; i++) out.push({ p: g[i % g.length], x: i * step, y: r * tall + size.band, loop: len * step });
+      const k = used[r % used.length], g = groups[k], mine = [];
+      heads.push({ k, count: g.length, y: r * tall, again: r >= used.length });
+      let x = 0, widest = 0;
+      while (mine.length % g.length || x < innerWidth + widest + 2 * gap) {
+        const p = g[mine.length % g.length], w = h * pieces[p].shape;
+        mine.push({ p, x, y: r * tall + size.band, w, h }); x += w + gap; widest = Math.max(widest, w);
+      }
+      mine.forEach((o) => out.push({ ...o, loopX: x, loopY: n * tall }));
     }
     return { cells: out, heads, loop: n * tall, step: tall };
   }
 
   function build() {
     size = sizes(); layout = plan(); wall.textContent = "";
-    wall.style.setProperty("--tile", size.tile + "px");
     const seen = new Set();
     cells = layout.cells.map((c) => {
       const p = pieces[c.p], el = document.createElement("button"), pic = document.createElement("span");
       el.type = "button"; el.className = "work"; pic.className = "pic";
-      el.setAttribute("aria-label", p.by ? `${p.title} by ${p.by}` : p.title);
+      el.style.width = c.w.toFixed(1) + "px"; el.style.height = c.h.toFixed(1) + "px";
+      el.setAttribute("aria-label", `${p.title} by ${p.by}`);
       if (seen.has(c.p)) { el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); }
       seen.add(c.p);
       pic.appendChild(still(p)); el.appendChild(pic); wall.appendChild(el);
       const cell = { ...c, el, pic, stop: null };
-      el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !hold && !cell.stop) cell.stop = play(p, pic, 360); });
+      el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !hold && !cell.stop) cell.stop = play(p, pic); });
       el.addEventListener("pointerleave", () => { if (cell.stop) { cell.stop(); cell.stop = null; } });
       el.addEventListener("click", (e) => { if (e.detail === 0 || !dragged) open(cell); });
       el.addEventListener("focus", () => { if (el.matches(":focus-visible")) reveal(el); });
       return cell;
     });
-    bands = layout.heads.map((h, i) => {
+    bands = layout.heads.map((h) => {
       const el = document.createElement("div");
       el.className = "kind"; el.innerHTML = `<span class="t">${kinds[h.k][1]}</span><span class="n t">${String(h.count).padStart(2, "0")}</span>`;
-      if (i >= kinds.length) el.setAttribute("aria-hidden", "true");
+      if (h.again) el.setAttribute("aria-hidden", "true");
       wall.appendChild(el);
       return { ...h, el };
     });
@@ -218,19 +119,17 @@
   function home() {
     coast = hold = null;
     at.x = at.tx = size.left;
-    at.y = at.ty = sorted ? (phone.matches ? 112 : 195) : (innerHeight - size.tile) / 2;
+    at.y = at.ty = sorted ? (phone.matches ? 112 : 195) : (phone.matches ? 150 : 260);
   }
 
   function place() {
-    const s = size.tile, drift = reduced ? 0 : s * 0.04, step = s + size.gap;
+    const { gap } = size;
     for (const c of cells) {
-      const x = mod(c.x + at.x + step, c.loop) - step, y = mod(c.y + at.y + layout.step, layout.loop) - layout.step;
-      const seen = x > -s && x < innerWidth && y > -s && y < innerHeight;
+      const w = c.w + gap, h = c.h + gap, x = mod(c.x + at.x + w, c.loopX) - w, y = mod(c.y + at.y + h, c.loopY) - h;
+      const seen = x > -c.w && x < innerWidth && y > -c.h && y < innerHeight;
       if (seen !== c.seen) { c.seen = seen; c.el.style.visibility = seen ? "" : "hidden"; }
       if (!seen) continue;
       c.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-      const px = clamp((x + s / 2) / innerWidth * 2 - 1, -1, 1), py = clamp((y + s / 2) / innerHeight * 2 - 1, -1, 1);
-      c.pic.style.transform = `translate3d(${(-px * drift).toFixed(1)}px,${(-py * drift).toFixed(1)}px,0)`;
     }
     for (const b of bands) {
       const y = mod(b.y + at.y + layout.step, layout.loop) - layout.step;
@@ -255,7 +154,7 @@
       at.x += dx; at.tx += dx; at.y += dy; at.ty += dy; coast.k = k;
       if (k >= 1) coast = null;
     }
-    if (!hold && !coast && !shown && now - touched > 140) at.tx = size.left + Math.round((at.tx - size.left) / size.col) * size.col; // come to rest on a column
+    if (!sorted && !hold && !coast && !shown && now - touched > 140) at.tx = size.left + Math.round((at.tx - size.left) / size.col) * size.col; // come to rest on a column
     if (!hold) {
       const e = reduced ? 1 : 1 - Math.pow(0.88, dt * 60); // 12% of the way each 60th of a second
       at.x += (at.tx - at.x) * e; at.y += (at.ty - at.y) * e;
@@ -340,7 +239,7 @@
   }
   const frames = (cell) => {
     const r = cell.el.getBoundingClientRect(), w = media.offsetWidth, h = media.offsetHeight;
-    const s = Math.max(r.width / w, r.height / h) * 1.08; // the tile's crop of the picture
+    const s = Math.max(r.width / w, r.height / h); // the size of the picture in its tile
     const x = r.x + r.width / 2 - (media.offsetLeft + w / 2), y = r.y + r.height / 2 - (media.offsetTop + h / 2);
     return [
       { transform: `translate(${x}px,${y}px) scale(${s})`, clipPath: `inset(${(h - r.height / s) / 2}px ${(w - r.width / s) / 2}px round ${20 / s}px)` },
@@ -359,12 +258,12 @@
     if (cell.stop) { cell.stop(); cell.stop = null; }
     media.textContent = ""; media.appendChild(still(p));
     const who = document.createElement(p.link ? "a" : "span");
-    who.textContent = p.by || "@username"; // the samples have no creator yet
+    who.textContent = p.by;
     if (p.link) { who.href = p.link; who.target = "_blank"; who.rel = "noopener"; }
     view.querySelector("h2").replaceChildren(who);
     view.querySelector(".view-kind").textContent = kinds.find(([k]) => k === p.kind)[1];
     view.hidden = false; fitView(p);
-    shown = { cell, stop: play(p, media, 900) };
+    shown = { cell, stop: play(p, media) };
     const fr = frames(cell);
     cell.el.style.opacity = "0";
     wall.inert = true; body.classList.add("viewing");
@@ -403,7 +302,6 @@
   requestAnimationFrame(function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     wallTick(dt, now); cursorTick(dt, now); wordmarkTick(dt, travelled);
-    for (const r of playing) draw(r.cv, r.p, r.t += dt);
     requestAnimationFrame(frame);
   });
 })();
