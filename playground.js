@@ -45,8 +45,8 @@
   const lines = document.querySelector(".grid").children;
   function sizes() {
     const a = lines[0].getBoundingClientRect(), gap = lines[1].getBoundingClientRect().left - a.right, col = a.width;
-    const mix = phone.matches ? ["w2", "t1.5", "w2.4", "t1.3"] : innerWidth <= 1024 ? ["w3.5", "t2.5", "w3", "t2"] : ["w3", "t2", "w2.3", "t1.6", "w2.6"];
-    return { mix, wide: (span) => span * col + (span - 1) * gap, gap, col: col + gap, left: a.left, row: phone.matches ? 140 : innerWidth <= 1024 ? 190 : 2 * col + gap, band: phone.matches ? 44 : 60 };
+    const mix = phone.matches ? ["w1.5", "t1.1", "w1.8", "t1"] : innerWidth <= 1024 ? ["w2.6", "t1.8", "w2.2", "t1.5"] : ["w2.1", "t1.3", "w1.6", "t1.1", "w1.8"];
+    return { mix, wide: (span) => span * col + (span - 1) * gap, gap, col: col + gap, left: a.left, row: phone.matches ? 100 : innerWidth <= 1024 ? 130 : 1.4 * col, band: phone.matches ? 44 : 60 };
   }
 
   // Every tile has the shape of its own piece, so nothing is cut off.
@@ -142,8 +142,8 @@
   function enter() {
     if (reduced) return;
     const far = (el) => { const r = el.getBoundingClientRect(); return Math.hypot(r.x + r.width / 2 - innerWidth / 2, r.y + r.height / 2 - innerHeight / 2); };
-    cells.filter((c) => c.seen).map((c) => [c.el, far(c.el)]).sort((a, b) => a[1] - b[1]).forEach(([el], i) =>
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 80 + i * 30, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+    cells.filter((c) => c.seen).map((c) => [c.el, far(c.el)]).sort((a, b) => a[1] - b[1]).forEach(([el], i, all) =>
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 80 + 600 * i / all.length, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
     bands.forEach((b) => b.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 200, fill: "backwards" }));
   }
 
@@ -242,7 +242,7 @@
     const s = Math.max(r.width / w, r.height / h); // the size of the picture in its tile
     const x = r.x + r.width / 2 - (media.offsetLeft + w / 2), y = r.y + r.height / 2 - (media.offsetTop + h / 2);
     return [
-      { transform: `translate(${x}px,${y}px) scale(${s})`, clipPath: `inset(${(h - r.height / s) / 2}px ${(w - r.width / s) / 2}px round ${20 / s}px)` },
+      { transform: `translate(${x}px,${y}px) scale(${s})`, clipPath: `inset(${(h - r.height / s) / 2}px ${(w - r.width / s) / 2}px round ${14 / s}px)` },
       { transform: "translate(0px,0px) scale(1)", clipPath: "inset(0px 0px round 20px)" },
     ];
   };
