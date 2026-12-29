@@ -321,21 +321,14 @@ a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- Playground ---------- */
-/* The tiles run to the edges of the screen and pass behind the header. The logo and the nav sit on solid panels, so both stay readable. */
-.play .nav { isolation: isolate; }
-.play .nav::before, .play .built::before {
-  content: ""; position: absolute; z-index: -1; background: var(--light); border-radius: 20px; pointer-events: none;
-}
-.play .nav::before { inset: -20px; }
-.play .built::before { left: -20px; top: -72px; width: 171px; height: 101px; } /* the logo and the line under it */
-.play .nav::before, .play .built::before { transition: opacity 0.3s ease; }
-.viewing .nav::before, .viewing .built::before { opacity: 0; } /* no tiles behind them while a piece is open */
-.play .toggle, .play .burger { box-shadow: 0 0 0 3px var(--light); } /* keeps the black buttons apart from black tiles */
-.play .nav a:not([aria-current]) { color: #6b6b6b; }
-.play .nav a:not([aria-current])::after { background: none; }
+/* The wall fades out under the logo and in the corner behind the nav, so both stay readable */
 .wall {
   position: fixed; inset: 0; z-index: 1; overflow: hidden; outline: none; cursor: grab;
   touch-action: none; user-select: none; -webkit-user-select: none;
+  --fade: linear-gradient(transparent 96px, #000 156px);
+  -webkit-mask: var(--fade), radial-gradient(ellipse 300px 230px at 0 0, transparent 80%, #000);
+  mask: var(--fade), radial-gradient(ellipse 300px 230px at 0 0, transparent 80%, #000);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 .dragging .wall, .dragging .work { cursor: grabbing; }
 .work {
@@ -430,8 +423,7 @@ a { color: inherit; text-decoration: none; }
   .grid i:nth-child(n + 5) { display: none; }
   .play .toggle { left: 50%; margin-left: -66px; }
   .viewing .toggle { visibility: hidden; } /* the close button takes its place */
-  .play .nav::before { display: none; }
-  .play .built::before { left: -14px; top: -64px; width: 159px; height: 85px; border-radius: 16px; }
+  .wall { -webkit-mask: var(--fade); mask: var(--fade); --fade: linear-gradient(transparent 86px, #000 132px); }
   .kind { left: var(--gutter); height: 40px; font-size: 14px; }
   .view-close { width: 52px; height: 52px; margin-left: -26px; bottom: var(--bar-bottom); }
 
