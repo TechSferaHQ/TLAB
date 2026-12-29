@@ -378,12 +378,8 @@ a:hover > .out { transform: translate(2px, -2px); }
 /* Contact: the word stands on a black block, top edge at --floor */
 .call { position: absolute; right: 0; top: 0; height: 61px; padding: 0 28px; border-radius: 100px; background: var(--ink); color: var(--light); display: flex; align-items: center; font-size: 15px; font-weight: 500; }
 .contact { --floor: 52svh; height: 100svh; min-height: 680px !important; overflow: hidden; text-transform: uppercase; }
-.notes { position: absolute; top: calc(var(--floor) * 0.36); left: var(--edge); right: var(--edge); display: grid; grid-template-columns: repeat(var(--cols), 1fr); column-gap: var(--gut); font-size: 15px; font-weight: 500; line-height: 1.3; }
-.notes div { grid-column: 3 / 6; padding-left: 10px; }
-.notes div:nth-child(2) { grid-column: 6 / 9; justify-self: center; }
-.notes div:nth-child(3) { grid-column: 9 / 11; justify-self: end; }
 .notes dt { color: var(--accent); font-weight: 500; margin: 0 0 5px -10px; }
-.notes dt::before { content: "\\"; color: var(--ink); margin-right: 5px; }
+.notes dt::before { content: "\\"; color: var(--light); margin-right: 5px; }
 .slab { position: absolute; left: var(--edge); right: var(--edge); top: var(--floor); bottom: 0; border-radius: 24px 24px 0 0; background: var(--ink); }
 /* One row, a little inside the block; --w is the width of the whole logo (279.3 units, 39 high) */
 .word { --w: min(100vw - 2 * (var(--edge) + 40px), var(--floor) * 3.3); position: absolute; left: 0; right: 0; bottom: calc(100% - var(--floor) - 1px); z-index: 1; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
@@ -402,8 +398,8 @@ a.chip:hover { background: var(--light); border-color: var(--light); color: var(
 a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
 .chips > * { opacity: 0; translate: 0 26px; }
 .ready .chips > * { opacity: 1; translate: 0 0; transition: opacity 0.6s ease calc(0.35s + var(--n) * 50ms), translate 0.8s var(--ease-out) calc(0.35s + var(--n) * 50ms), background-color 0.3s, color 0.3s, border-color 0.3s; }
-.trio { position: absolute; z-index: 2; left: calc(var(--edge) + 2 * (var(--col) + var(--gut))); right: calc(var(--edge) + 2 * (var(--col) + var(--gut))); bottom: 44px; display: flex; justify-content: space-between; color: var(--light); font-size: 16px; font-weight: 500; }
-.trio i { font-style: normal; color: var(--accent); }
+.notes { position: absolute; z-index: 2; left: calc(var(--edge) + 2 * (var(--col) + var(--gut))); right: calc(var(--edge) + 2 * (var(--col) + var(--gut))); bottom: 44px; display: flex; justify-content: space-between; color: var(--light); font-size: 15px; font-weight: 500; line-height: 1.3; }
+.notes div { padding-left: 10px; }
 .notes a:hover { color: var(--accent); }
 
 /* ---------- Small screens ---------- */
@@ -479,7 +475,6 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .call { display: none; }
   .contact { --floor: max(50svh, 310px); min-height: 620px !important; }
   .word { --w: calc((100vw - 2 * var(--edge)) / 0.734); flex-direction: column; align-items: center; gap: 10px; }
-  .notes { top: 108px; font-size: 12px; display: flex; justify-content: space-between; }
   .chips { left: var(--edge); right: var(--edge); top: calc(var(--floor) + 44px); flex-wrap: wrap; gap: 8px; --chip: min(58px, (100vw - 2 * var(--edge) - 68px) / 5); }
   .chip { width: var(--chip); height: var(--chip); font-size: 16px; }
   .chip svg { width: 25px; height: 25px; }
@@ -487,7 +482,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
   .chip.wide { padding: 0 20px; }
   .chip.wide { width: calc(5 * var(--chip) + 32px); } /* as wide as the five icons */
   .chip.wide { order: -1; }
-  .trio { left: 44px; right: 44px; bottom: 28px; font-size: 13px; }
+  .notes { left: 32px; right: 32px; bottom: 28px; font-size: 12px; }
 
   .names {
     top: 92px; bottom: calc(var(--bar-bottom) + var(--bar) + 8px);
@@ -502,7 +497,7 @@ a.chip:hover :is(svg, .star) { transform: rotate(-10deg) scale(1.12); }
 @media (max-height: 500px) and (min-width: 560px) {
   .word { --w: min(100vw - 2 * var(--edge) - 40px, 1000px); flex-direction: row; align-items: flex-end; gap: 0; }
 }
-@media (max-width: 350px) { .notes { font-size: 10.5px; } }
+@media (max-width: 350px) { .notes { left: 26px; right: 26px; font-size: 10px; white-space: nowrap; } }
 @media (max-width: 380px) { .filter .lbl, .filter .count { font-size: 13px; } }
 @media (max-width: 350px) {
   .menu.open { transform: scale(0.87); }
